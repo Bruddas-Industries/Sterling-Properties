@@ -83,7 +83,8 @@ In order:
    first, and dry-run the JSON-escaped form too:
    - `scripts/prod.sh backup <domain> domain-cutover`
    - `scripts/prod.sh wp search-replace 'https://<staging-host>/<slug>' 'https://<domain>' --url=<domain> --skip-columns=guid --precise --report-changed-only --dry-run`
-5. **Purge every hostname involved.** Then crawl every page and confirm that no staging-host
+5. **Flush the rewrite rules** (`scripts/prod.sh wp rewrite flush --url=<domain>`), or
+   `robots.txt` stays a 404 (rules built under the subdirectory lack it). **Purge every hostname involved.** Then crawl every page and confirm that no staging-host
    reference remains (`curl -s … | grep -c cloudwaysapps`).
 6. **Update `<NAME>_SITE_URL`** to `https://<domain>`, then run the workflow manually. It must go
    green with strict TLS.
