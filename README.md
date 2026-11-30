@@ -21,7 +21,7 @@ Sterling Properties/
 │   └── vercel.json                  ← Vercel project root is this folder
 │
 ├── riverbend-florhampark/
-│   ├── theme/riverbend-florhampark/ ← Property #3 — WordPress theme (forked from Bellclair), on staging
+│   ├── theme/riverbend-florhampark/ ← Property #3 — WordPress theme (forked from Bellclair), live
 │   ├── preview/                     ← Static client preview (Vercel)
 │   └── vercel.json                  ← Vercel project root is this folder
 │
@@ -38,7 +38,7 @@ Sterling Properties/
 | Sterling Properties | `sterling-properties` | Legacy, inactive |
 | Rivergate Bordentown | `rivergate-bordentown` | Live — rivergatenj.com |
 | Bellclair at Montclair | `bellclair-montclair` | Live — bellclair.com |
-| Riverbend at Florham Park | `riverbend-florhampark` | On the Cloudways staging host (blog 4); domain cutover pending |
+| Riverbend at Florham Park | `riverbend-florhampark` | Live — riverbendatflorhampark.com |
 | The Arden | `arden-franklin` | Coming-soon splash in client review (static preview); full site due end of December; domain theardennj.com |
 
 ## Quick Links

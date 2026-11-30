@@ -15,7 +15,7 @@ GitHub repo secrets, and hosting logins in the Cloudways panel.
 |---|---|
 | Host | **Cloudways** (DigitalOcean) |
 | App URL | `https://wordpress-1661870-6622382.cloudwaysapps.com` — network root + Network Admin only; its TLS cert no longer matches (see Domain cutover) |
-| TLS | One Let's Encrypt cert for the app, listing every property domain (rivergatenj.com, bellclair.com, each with www). Adding a domain = add it to that list in Cloudways → SSL Certificate and save; never drop the others |
+| TLS | One Let's Encrypt cert for the app, listing every property domain (rivergatenj.com, bellclair.com, riverbendatflorhampark.com, each with www). Adding a domain = add it to that list in Cloudways → SSL Certificate and save; never drop the others |
 | SSH | `master_avjztmdgms@142.93.71.107` |
 | App root | `/home/master/applications/xhxwssuusk/public_html` |
 | Stack | WordPress 7.0.5, PHP 8.2.33, MariaDB 10.11, nginx |
@@ -33,7 +33,7 @@ copy it from the panel if it ever changes.
 | 1 | `/` | Network root |
 | 2 | `rivergatenj.com` `/` (was `/rivergate-bordentown/`) | Rivergate Bordentown |
 | 3 | `bellclair.com` `/` (was staging host `/bellclair-montclair/`) | Bellclair at Montclair |
-| 4 | staging host `/riverbend-florhampark/` (until its domain cutover) | Riverbend at Florham Park |
+| 4 | `riverbendatflorhampark.com` `/` (was staging host `/riverbend-florhampark/`) | Riverbend at Florham Park |
 
 Subdirectory multisite (`SUBDOMAIN_INSTALL` is `false`). `DOMAIN_CURRENT_SITE` is defined in
 `wp-config.php`, which is what makes core domain mapping work without `sunrise.php` — see the
@@ -493,7 +493,10 @@ For each property, after DNS, Network Admin → Sites → Edit, and SSL:
    `wp search-replace 'https://<staging-host>/<old-path>' 'https://<domain>' --url=<domain> --skip-columns=guid --precise --report-changed-only --dry-run`
    Also dry-run the JSON-escaped form (`https:\/\/…`). It was zero for Rivergate, but block
    attributes can store it.
-3. Purge Varnish, then crawl every page and confirm no reference to the staging host remains.
+3. Flush the site's rewrite rules (`wp rewrite flush --url=<domain>`). Rules generated while the
+   site lived in a subdirectory lack the `robots.txt` rule, so `robots.txt` 404s until the flush
+   (Riverbend, 2026-11-30). Then purge Varnish, crawl every page and confirm no reference to the
+   staging host remains.
 4. Update the `SITE_BASE_URL` repo secret, or the next deploy fails its smoke test.
 5. Add the domain to the Google Maps key's allowed referrers (trap 7).
 6. Trash WordPress's default "Hello world!" post and "Sample Page". The site becomes indexable

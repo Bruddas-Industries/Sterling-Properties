@@ -3,3 +3,4 @@
 # Add a property here at its domain cutover (new-property skill, go-live step 6).
 rivergatenj.com  /  amenities/  floor-plans/  contact/
 bellclair.com    /  availability/  gallery/  residents/
+riverbendatflorhampark.com  /  availability/  gallery/  residents/

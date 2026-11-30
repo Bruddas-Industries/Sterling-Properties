@@ -47,7 +47,7 @@ Property #1 of 10. **Live at `https://rivergatenj.com`** since the 2026-10-01 do
 - The homepage, amenities, floor plans, gallery, neighborhood and contact sections are all built
   as native block patterns + dynamic blocks
 
-Bellclair (below) is property #2. Riverbend (below that) is property #3, on the staging host.
+Bellclair (below) is property #2. Riverbend (below that) is property #3, live at riverbendatflorhampark.com since 2026-11-30.
 The Arden (below that) is property #4, with a coming-soon splash page in client review. The other
 six have not been started. Everything in
 `OPERATIONS.md` and the conventions in `CLAUDE.md` is written to be inherited by those forks.
@@ -313,14 +313,15 @@ describes it as "small, community-oriented". Sterling is still writing text for 
 the brief carries only the contact facts. Branding and visuals are complete. The meeting is the
 following Monday.
 
-**Stage: live on the staging host (2026-11-10), no domain yet.** Production blog 4:
-`https://wordpress-1661870-6622382.cloudwaysapps.com/riverbend-florhampark/`. The fork (PR #56) and its deploy workflow (PR #57)
-are merged. The static preview in
+**Live at `https://riverbendatflorhampark.com`** since the 2026-11-30 domain cutover (see
+"Domain cutover — riverbendatflorhampark.com" below); indexed from the same day. Production blog 4
+(was the staging host's `/riverbend-florhampark/`). The fork (PR #56) and its deploy workflow
+(PR #57) are merged. The static preview in
 `riverbend-florhampark/preview/` was approved (confirmed by John, 2026-11-09). It is a one-page
 homepage plus Residents, Availability and Gallery, as at Bellclair. The Vercel project is
 `riverbend-florhampark-preview` (`https://riverbend-florhampark-preview.vercel.app/`). The theme
 `riverbend-florhampark` 1.0.0 is forked from Bellclair 1.1.4 and runs in Local as blog 4 too.
-What remains is the launch decision and the domain cutover. From here on a copy change goes in
+The client gave the go-ahead before the cutover. From here on a copy change goes in
 the preview, the patterns **and** the production page content (patterns are copy-on-insert), and
 production changes go through **edit-site-prod**.
 
@@ -357,8 +358,8 @@ production changes go through **edit-site-prod**.
   references to the local host. The Google map renders (the key already allows the Cloudways
   host).
 - **Not done yet:** a check that every page opens in the editor with no invalid blocks (the
-  content is the same as local, where all four passed). "Hello world!" and "Sample Page" are
-  still there; trash them at cutover.
+  content is the same as local, where all four passed). "Hello world!" and "Sample Page" were
+  trashed at the cutover.
 - **Forms:** both are addressed to `riverbend@spgnj.com`. Rob added the FluentSMTP connection
   (2026-11-16, reply to "One more FluentSMTP connection: Riverbend"), saving the sender as
   **`Riverbend@spgnj.com`**, capitalised like Rivergate@ and Bellclaire@. Theme **1.0.2** sets
@@ -554,21 +555,50 @@ any further shoots (pool in season, interiors) would be new.
 **Infrastructure:** add `riverbend-florhampark-preview.vercel.app` to the Maps key's allowed
 referrers (Google Cloud Console). Until then, the preview shows the OpenStreetMap fallback.
 
-**The domain today (checked 2026-11-13).** `riverbendatflorhampark.com` serves the old 2016
-WordPress site through **Sucuri's proxy** (`@` and `www` → `192.124.249.30`), probably set up by
-the old site's vendor. DNS is at GoDaddy (`ns05/ns06.domaincontrol.com`), so the cutover is two
-records there (`@` A → `142.93.71.107`, `www` CNAME → `@`), which also takes Sucuri out of the
-path; cancel that subscription afterwards. **Leave `mail.`, MX and the SPF TXT alone**: they
-point at separate GoDaddy mail hosting (`68.178.221.10`).
+**Domain cutover — riverbendatflorhampark.com (2026-11-30).**
+- **Before:** the domain served the old 2016 WordPress site (GoDaddy hosting, `68.178.221.10`)
+  through a Sucuri firewall (`192.124.249.30`), sold by GoDaddy as **Website Security**. GoDaddy
+  locks the A record that product creates, so it could not be deleted in DNS until the firewall
+  was deactivated under My Products → Website Security. Deactivating it put the origin's A record
+  (`68.178.221.10`) back on `@`, which had to be deleted too. **Cancel the Website Security
+  subscription** if it is still billing.
+- **DNS (GoDaddy, `ns05/ns06.domaincontrol.com`):** `@` A → `142.93.71.107` only; `www` was
+  already a CNAME → `@`. **Kept:** `mail` A → `68.178.221.10`, MX → `mail.riverbendatflorhampark.com`
+  and the SPF TXT (separate GoDaddy mail hosting).
+- **Site URL:** `wp_blogs` row 4 set to `riverbendatflorhampark.com` `/` over WP-CLI, not in
+  Network Admin; `home`/`siteurl` changed by the rewrite below.
+- **Page content:** 11 staging URLs rewritten with `wp search-replace
+  'https://wordpress-1661870-6622382.cloudwaysapps.com/riverbend-florhampark'
+  'https://riverbendatflorhampark.com' --skip-columns=guid --precise` (2 options, 9 in page
+  content). The JSON-escaped form had 0 matches; the only staging references left are in the
+  trashed "Hello world!" and its revision. Varnish purged for all three hostnames.
+- **Rewrite rules had to be flushed** (`wp rewrite flush`). They were generated while the site
+  lived in a subdirectory, and WordPress only adds the `robots.txt` rule for a site at `/`, so
+  `robots.txt` returned the theme's 404 page until the flush. Bellclair did not hit this.
+- **Cloudways:** `riverbendatflorhampark.com` and `www` added under Domain Management (until then
+  the server answered 403). The Let's Encrypt certificate was reissued with **all six names**:
+  rivergatenj.com, bellclair.com and riverbendatflorhampark.com, each with `www`. All six pass
+  strict TLS.
+- `RIVERBEND_SITE_URL` set to `https://riverbendatflorhampark.com`; a manual workflow run after
+  the cutover was green.
+- **Verified:** `scripts/site-qa.py` on all four pages at 390/900/1440 (no console errors,
+  failed requests or sideways scroll; theme 1.0.2 served). `www` → apex and `http` → `https`
+  redirect. The 1.0.1 old-site redirects land correctly (`/amenities/`, `/floor-plans/`,
+  `/photo-gallery/`, `/view-availability/`, `/location/`, `/contact/`, `/about/`,
+  `/request-availability-the-*/`, `/portfolio/*`).
+- **Indexing on** (`blog_public` 1): pages carry `max-image-preview:large`; `robots.txt` points at
+  `wp-sitemap.xml`, which lists the four pages.
+- **Mail:** a `wp_mail` test from blog 4 went out as `Riverbend Website <Riverbend@spgnj.com>` and
+  FluentSMTP logged it `sent` (`wp_4_fsmpt_email_logs`). No live form was test-submitted.
+- `scripts/maintenance/sites.txt` lists the site.
+- Backup before the rewrite:
+  `~/premigration/domain-cutover/wordpress-1661870-6622382-cloudwaysapps-com-riverbend-florhampark-20261130-190041.sql`.
 
-**Waiting on before launch (2026-11-13):** Nina's copy changes (in progress), including the 55+
-question; Rob's FluentSMTP connection for `riverbend@spgnj.com` (John emailed him).
-
-**Next — launch (new-property skill, `references/go-live.md` §5–7):** the client's go-ahead;
-Rob's FluentSMTP connection for `riverbend@spgnj.com`; then the cutover to
-`riverbendatflorhampark.com` (Sterling's GoDaddy): DNS, Network Admin domain, the Let's Encrypt
-reissue listing **every** property domain, the URL rewrite, `RIVERBEND_SITE_URL`, the Maps key
-referrer, `blog_public` 1, a Search Console token, and `scripts/maintenance/sites.txt`.
+**Still to do after launch:** add `riverbendatflorhampark.com` (and the Vercel preview) to the
+Maps key's allowed referrers, unless it already accepts them (QA logged no Maps errors, so check
+the key's restriction list); a Search Console URL-prefix property and its HTML-tag token in
+`inc/seo.php` (ship as 1.0.3); cancel the GoDaddy Website Security subscription; the editor
+invalid-block check above; repoint the Local theme junction at the main checkout.
 
 ---
 
@@ -741,6 +771,7 @@ rebuilt from patterns, re-apply them.
 | 6–9 (Bellclair) | 2026-10-14 — repaired block-comment escapes that the setup script stripped (OPERATIONS trap 10: the Availability hero read "Pricing u0026 Online Applications"); office hours (6) and lease termination (9) swapped in | `~/premigration/bellclair-setup/site3-before-repair-2026-10-14-2243.sql` + per-page `post-<id>-*.html` |
 | 6 (Bellclair Home) | 2026-10-15 — "By appointment only" added above the hours, and the six community cards replaced. The first attempt dropped the last old card's closing tag, so the page stopped rendering after the hours (contact form and cards missing) for a few minutes. It was restored from the backup and re-applied with a structure check (`restore-and-swap-home.php`: same top-level blocks, balanced block comments, nothing unparsed) | `~/premigration/bellclair-setup/post-6-home-20261015-215218.html` |
 | site 4 (Riverbend) | 2026-11-10 — site created on the staging host (`/riverbend-florhampark/`, `blog_public` 0); theme enabled for blog 4 only; pages 4–7 inserted from patterns | `~/premigration/riverbend-setup/network-before-riverbend-2026-11-10-0254.sql` |
+| site 4 (Riverbend) | 2026-11-30 — domain cutover: `wp_blogs` row 4 set to `riverbendatflorhampark.com` `/` by WP-CLI (not in Network Admin); 11 staging URLs rewritten to `https://riverbendatflorhampark.com` (2 in options = `home`/`siteurl`, 9 in page content; JSON-escaped form 0; `guid` left alone); "Hello world!" (1) and "Sample Page" (2) trashed | `~/premigration/domain-cutover/wordpress-1661870-6622382-cloudwaysapps-com-riverbend-florhampark-20261130-190041.sql` |
 | 4–7 (Riverbend) | 2026-11-16 — copy trim: 15 text-only edits (Home 3, Availability 3, Gallery 2, Residents 7) via `prod.sh edit`; structure check passed on each. Mirrored in the patterns and preview, so a re-insert keeps them | `~/premigration/riverbend-copy/site4-riverbend-20261117-005408.sql` (blog 4 tables) + `~/premigration/edits/blog4-post{4,5,6,7}-20261117-*.html` |
 | network (user `rsadsts`, ID 5) | 2026-10-23 — Rob given FluentSMTP access: user meta `sterling_manage_email = 1`, set by John in Network Admin → Users. Applies on every site he belongs to; role unchanged (Editor). Undo: untick the box, or `wp user meta delete rsadsts sterling_manage_email` | none needed (one meta row) |
 | network (site option) | 2026-10-24 — `sterling_lead_bcc = jjosephsen@bruddasindustries.com`: lead emails on every property BCC John while delivery is confirmed (read by Rivergate 1.18.4+ / Bellclair 1.1.4+ / Riverbend 1.0.0+). **Temporary.** Undo: `scripts/prod.sh wp site option delete sterling_lead_bcc --url=rivergatenj.com` | none needed (one option row) |
