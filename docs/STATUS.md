@@ -314,7 +314,7 @@ the brief carries only the contact facts. Branding and visuals are complete. The
 following Monday.
 
 **Live at `https://riverbendatflorhampark.com`** since the 2026-11-30 domain cutover (see
-"Domain cutover — riverbendatflorhampark.com" below); indexed from the same day. Production blog 4
+"Domain cutover — riverbendatflorhampark.com" below); indexed from the same day; Search Console by HTML file (theme 1.0.3). Production blog 4
 (was the staging host's `/riverbend-florhampark/`). The fork (PR #56) and its deploy workflow
 (PR #57) are merged. The static preview in
 `riverbend-florhampark/preview/` was approved (confirmed by John, 2026-11-09). It is a one-page
@@ -357,9 +357,8 @@ production changes go through **edit-site-prod**.
   all four pages at 390/900/1440, no console errors, failed requests or sideways scroll, and no
   references to the local host. The Google map renders (the key already allows the Cloudways
   host).
-- **Not done yet:** a check that every page opens in the editor with no invalid blocks (the
-  content is the same as local, where all four passed). "Hello world!" and "Sample Page" were
-  trashed at the cutover.
+- All four pages open in the editor with no invalid blocks (John checked on production,
+  2026-11-30). "Hello world!" and "Sample Page" were trashed at the cutover.
 - **Forms:** both are addressed to `riverbend@spgnj.com`. Rob added the FluentSMTP connection
   (2026-11-16, reply to "One more FluentSMTP connection: Riverbend"), saving the sender as
   **`Riverbend@spgnj.com`**, capitalised like Rivergate@ and Bellclaire@. Theme **1.0.2** sets
@@ -552,8 +551,8 @@ for the three fonts; a Florham Matterport tour; any video (the SharePoint `Video
 empty); Willow Court's town and link. The October 2026 exterior shoot has arrived (above);
 any further shoots (pool in season, interiors) would be new.
 
-**Infrastructure:** add `riverbend-florhampark-preview.vercel.app` to the Maps key's allowed
-referrers (Google Cloud Console). Until then, the preview shows the OpenStreetMap fallback.
+**Infrastructure:** the Maps key's allowed referrers now include
+`riverbend-florhampark-preview.vercel.app` and `riverbendatflorhampark.com` (John, 2026-11-30).
 
 **Domain cutover — riverbendatflorhampark.com (2026-11-30).**
 - **Before:** the domain served the old 2016 WordPress site (GoDaddy hosting, `68.178.221.10`)
@@ -591,14 +590,18 @@ referrers (Google Cloud Console). Until then, the preview shows the OpenStreetMa
 - **Mail:** a `wp_mail` test from blog 4 went out as `Riverbend Website <Riverbend@spgnj.com>` and
   FluentSMTP logged it `sent` (`wp_4_fsmpt_email_logs`). No live form was test-submitted.
 - `scripts/maintenance/sites.txt` lists the site.
+- **Search Console:** URL-prefix property `https://riverbendatflorhampark.com/`, **HTML-file**
+  method (`googleb4eb6cd14a4f9d84.html`), unlike the HTML tag on Rivergate and Bellclair. Theme
+  **1.0.3** serves the file from `inc/seo.php` on `parse_request`, so it needs nothing in the
+  network-shared web root and appears on no other property's domain. Never remove it: Google
+  re-checks. Varnish caches 404s, so the file's URL needs a purge after the deploy.
 - Backup before the rewrite:
   `~/premigration/domain-cutover/wordpress-1661870-6622382-cloudwaysapps-com-riverbend-florhampark-20261130-190041.sql`.
 
-**Still to do after launch:** add `riverbendatflorhampark.com` (and the Vercel preview) to the
-Maps key's allowed referrers, unless it already accepts them (QA logged no Maps errors, so check
-the key's restriction list); a Search Console URL-prefix property and its HTML-tag token in
-`inc/seo.php` (ship as 1.0.3); cancel the GoDaddy Website Security subscription; the editor
-invalid-block check above; repoint the Local theme junction at the main checkout.
+**Still to do after launch:** verify the Search Console property once 1.0.3 is deployed, then
+submit `wp-sitemap.xml`; cancel the GoDaddy Website Security subscription; repoint the Local
+theme junction at the main checkout. Billing: a Riverbend hosting subscription ($20/month from
+2026-12-01, like SUB-0001/0002) does not exist in Odoo yet.
 
 ---
 
@@ -850,8 +853,9 @@ oEmbed author fields, which all exposed the developer login.
   theme copy. Titles stay in code (`rivergate_seo_pages` filter).
 - Everything except the sitemap/author lockdown steps aside if an SEO plugin is activated.
 - **Search Console verification** is the `google-site-verification` meta tag in `inc/seo.php`
-  (URL-prefix property `https://rivergatenj.com/`, HTML-tag method — the HTML-file method would
-  need a file in the network-shared web root, which no deploy reaches). Do not remove it: Google
+  (URL-prefix property `https://rivergatenj.com/`, HTML-tag method). The HTML-file method also
+  works if the theme serves the file, as Riverbend's `inc/seo.php` does; never put it in the
+  network-shared web root, where every property's domain would serve it. Do not remove it: Google
   re-checks it. **A property fork must drop or replace this token.**
 - Still open, none of it ours to do: Search Console (needs a DNS TXT record — Sterling's DNS),
   Google Business Profile, the link from the Sterling portfolio page, listing-site URLs. Tracked
