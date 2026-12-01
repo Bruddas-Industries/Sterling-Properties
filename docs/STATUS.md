@@ -402,9 +402,9 @@ production changes go through **edit-site-prod**.
   blocks). The tour form and the inquiry pop-up each saved a Lead and reached Mailpit from and
   to `riverbend@spgnj.com`.
 - **Local site:** blog 4, `http://sterling-network.local/riverbend-florhampark/`. Pages: Home 3
-  (front page), Availability 4, Gallery 5, Residents 6. The theme junction points at the git
-  worktree `D:\Bruddas Industries\sp-riverbend-wp` until this branch merges; repoint it at the
-  main checkout afterwards, like the other two.
+  (front page), Availability 4, Gallery 5, Residents 6. The theme junction points at the main
+  checkout (repointed from the `sp-riverbend-wp` worktree on 2026-12-01, when that worktree was
+  removed), so Local shows whatever branch the main checkout has out.
 
 **Naming (decided with John, 2026-10-20).**
 - Slug: `riverbend-florhampark`.
@@ -594,14 +594,17 @@ any further shoots (pool in season, interiors) would be new.
   method (`googleb4eb6cd14a4f9d84.html`), unlike the HTML tag on Rivergate and Bellclair. Theme
   **1.0.3** serves the file from `inc/seo.php` on `parse_request`, so it needs nothing in the
   network-shared web root and appears on no other property's domain. Never remove it: Google
-  re-checks. Varnish caches 404s, so the file's URL needs a purge after the deploy.
+  re-checks. Varnish caches 404s, so the file's URL needed a purge after the deploy.
+  **Verified and `wp-sitemap.xml` submitted (John, 2026-12-01).**
 - Backup before the rewrite:
   `~/premigration/domain-cutover/wordpress-1661870-6622382-cloudwaysapps-com-riverbend-florhampark-20261130-190041.sql`.
 
-**Still to do after launch:** verify the Search Console property once 1.0.3 is deployed, then
-submit `wp-sitemap.xml`; cancel the GoDaddy Website Security subscription; repoint the Local
-theme junction at the main checkout. Billing: a Riverbend hosting subscription ($20/month from
-2026-12-01, like SUB-0001/0002) does not exist in Odoo yet.
+**Billing (Odoo):** launch invoice BI-INV-0016, $1,020 = build and launch $1,000 + December 2026
+hosting $20 (posted 2026-12-01). No prorated charge for the launch day, as at Bellclair, whose
+partial October was not billed. Hosting from January is SUB-0003 ($20/month, invoiced on the 28th
+for the next month alongside SUB-0001/0002; posts automatically, never emails).
+
+**Still to do after launch:** cancel the GoDaddy Website Security subscription.
 
 ---
 
