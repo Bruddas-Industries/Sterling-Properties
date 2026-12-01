@@ -93,9 +93,23 @@ add_action( 'init', function (): void {
 	add_post_type_support( 'page', 'excerpt' );
 } );
 
-// Search Console ownership: Riverbend gets its own google-site-verification tag
-// at go-live (new-property skill, go-live stage). Never copy another property's
-// token here — Bellclair's was removed in the fork.
+// Search Console ownership: URL-prefix property https://riverbendatflorhampark.com/,
+// HTML-file method (2026-11-30). WordPress serves the file itself, so it ships with
+// the theme instead of sitting in the shared web root (which would expose it on
+// every property's domain). Google re-checks it periodically, so removing it
+// un-verifies the property. Riverbend-only — never copy it to another property.
+// Hooked on parse_request so it runs before the query marks the URL a 404.
+add_action( 'parse_request', function (): void {
+	$path = (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+	$home = rtrim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	if ( $home . '/googleb4eb6cd14a4f9d84.html' !== $path ) {
+		return;
+	}
+	status_header( 200 );
+	header( 'Content-Type: text/html; charset=UTF-8' );
+	echo 'google-site-verification: googleb4eb6cd14a4f9d84.html';
+	exit;
+}, 0 );
 
 add_filter( 'document_title_separator', fn() => '|' );
 

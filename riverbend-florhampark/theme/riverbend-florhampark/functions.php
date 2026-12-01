@@ -4,7 +4,7 @@
  * Riverbend at Florham Park, forked from bellclair-montclair 1.1.4.
  */
 
-define( 'RIVERBEND_VERSION', '1.0.2' );
+define( 'RIVERBEND_VERSION', '1.0.3' );
 // Same referrer-restricted key as Rivergate (OPERATIONS trap 7): every domain
 // Riverbend is served from must be in its allowed referrers.
 define( 'RIVERBEND_MAPS_API_KEY', 'AIzaSyBC-Y1aEPHAfptChXYDDZy210906U5IKVE' );

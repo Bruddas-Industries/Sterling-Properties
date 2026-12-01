@@ -93,8 +93,10 @@ In order:
    the site is indexable.
 9. **Indexing:** `blog_public 1`. Confirm `robots.txt` points at `wp-sitemap.xml`.
 10. **Search Console:** John creates a URL-prefix property and gives you the HTML-tag token.
-    Add it to `inc/seo.php` (homepage only) and ship it as a version bump. Never remove it
-    afterwards, because Google re-checks.
+    Add it to `inc/seo.php` (homepage only) and ship it as a version bump. If he downloads the
+    HTML file instead, serve that file from `inc/seo.php` (Riverbend's `parse_request` hook is
+    the example), never from the shared web root, and purge its URL after the deploy, because
+    Varnish caches the earlier 404. Never remove either afterwards, because Google re-checks.
 11. **Verify** with `python scripts/site-qa.py https://<domain>/ …`. Also check the redirects:
     `www` → apex, and `http` → `https`.
 12. **Add the property to `scripts/maintenance/sites.txt`**, with its domain and the same pages
