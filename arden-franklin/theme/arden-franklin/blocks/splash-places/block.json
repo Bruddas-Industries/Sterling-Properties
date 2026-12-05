@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "arden/splash-places",
+	"title": "Arden Setting — Nearby Places",
+	"category": "arden",
+	"icon": "location-alt",
+	"description": "The three places listed beside The Setting, each with its line icon (trees, flower, canal bridge).",
+	"keywords": [ "setting", "places", "parks", "location" ],
+	"supports": { "html": false, "multiple": false },
+	"attributes": {
+		"place1Name": { "type": "string", "default": "Six Mile Run" },
+		"place1Text": { "type": "string", "default": "Wooded trails, streams and quiet farmland in Six Mile Run State Park, part of Delaware & Raritan Canal State Park." },
+		"place2Name": { "type": "string", "default": "Colonial Park" },
+		"place2Text": { "type": "string", "default": "Somerset County's park of lawns, gardens and open green space, home to the Rudolf W. van der Goot Rose Garden." },
+		"place3Name": { "type": "string", "default": "The D&R Canal" },
+		"place3Text": { "type": "string", "default": "The historic Delaware & Raritan Canal towpath, for walking, running and cycling along the Millstone River." }
+	},
+	"render": "file:./render.php"
+}

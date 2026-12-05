@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "arden/splash-hero",
+	"title": "Arden Coming-Soon Hero",
+	"category": "arden",
+	"icon": "cover-image",
+	"description": "The full-screen brand hero: the logo in Stone on Espresso over the contour lines, with the coming-soon lines and two buttons.",
+	"keywords": [ "hero", "coming soon", "splash" ],
+	"supports": { "html": false, "multiple": false, "align": [ "full" ] },
+	"attributes": {
+		"align":          { "type": "string", "default": "full" },
+		"kicker":         { "type": "string", "default": "Coming Soon" },
+		"community":      { "type": "string", "default": "An Active Adult Rental Community" },
+		"tagline":        { "type": "string", "default": "Calm, comfortable & contemporary living, coming soon to Franklin Township, New Jersey." },
+		"primaryLabel":   { "type": "string", "default": "Join the Interest List" },
+		"primaryUrl":     { "type": "string", "default": "#inquire" },
+		"secondaryLabel": { "type": "string", "default": "Discover The Arden" },
+		"secondaryUrl":   { "type": "string", "default": "#about" },
+		"scrollLabel":    { "type": "string", "default": "Discover" }
+	},
+	"render": "file:./render.php"
+}
