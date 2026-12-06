@@ -783,8 +783,14 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
   visitor; auto-reply with the first name, all five fields and theme-hosted images). A sub-3-second
   submission went to the Trash with no email. Known difference: the Sterling banner's ghost button
   is 15px wider than the preview's (the shared button bridge; same height).
-- **Not done yet (stage 5):** `deploy-arden.yml` and its `ARDEN_THEME_PATH` / `ARDEN_SITE_URL`
-  secrets, the Cloudways site, inserting the page there, Rob's FluentSMTP connection for
+- **Stage 5, in progress.** The theme PR (#71) is merged; nothing deployed, because no workflow
+  existed yet. `deploy-arden.yml` (copied from Riverbend's; smoke-tests the one page) is ready.
+  Network backup before the site is created (2026-12-06):
+  `~/premigration/arden-franklin-setup/network-before-arden-franklin-2026-12-06-1638.sql`
+  (production then had blog IDs 1–4, so The Arden becomes blog 5). The site is created on the
+  **staging host** at `/arden-franklin/` and stays there, out of search, until the cutover.
+  Still to do: the `ARDEN_THEME_PATH` / `ARDEN_SITE_URL` secrets, John creating the site, merging
+  the workflow, activating the theme, inserting the page, Rob's FluentSMTP connection for
   `thearden@spgnj.com`, and the `theardennj.com` cutover (go-live.md).
 
 ### Open — The Arden
