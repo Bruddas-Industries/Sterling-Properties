@@ -48,7 +48,7 @@ Property #1 of 10. **Live at `https://rivergatenj.com`** since the 2026-10-01 do
   as native block patterns + dynamic blocks
 
 Bellclair (below) is property #2. Riverbend (below that) is property #3, live at riverbendatflorhampark.com since 2026-11-30.
-The Arden (below that) is property #4: its coming-soon splash is approved and running on WordPress locally, with Cloudways next. The other
+The Arden (below that) is property #4: its coming-soon splash is approved and staged on the Cloudways host (site 5), waiting on SMTP and the domain cutover. The other
 six have not been started. Everything in
 `OPERATIONS.md` and the conventions in `CLAUDE.md` is written to be inherited by those forks.
 
@@ -618,7 +618,7 @@ then the official website closer to the end of December.** She describes a splas
 page of a website with general information and more of a COMING SOON vibe. 'Inquire here for
 more information' etc.", and points to Blue Hill's (`bluehillnj.com`) as the example.
 
-**Stage: splash approved; on WordPress locally (2026-12-05), Cloudways next.** The client approved
+**Stage: splash staged on the Cloudways host (2026-12-06); waiting on Rob's SMTP, Nina's go-ahead and the cutover.** The client approved
 the round-4 design, and John decided the splash launches on the multisite as a one-page Arden site
 (it does not stay static). Order from here: stage 5 (deploy workflow, Cloudways site, page), then
 Rob sets up SMTP for `thearden@spgnj.com`, then the `theardennj.com` cutover. The full site follows
@@ -783,15 +783,26 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
   visitor; auto-reply with the first name, all five fields and theme-hosted images). A sub-3-second
   submission went to the Trash with no email. Known difference: the Sterling banner's ghost button
   is 15px wider than the preview's (the shared button bridge; same height).
-- **Stage 5, in progress.** The theme PR (#71) is merged; nothing deployed, because no workflow
-  existed yet. `deploy-arden.yml` (copied from Riverbend's; smoke-tests the one page) is ready.
-  Network backup before the site is created (2026-12-06):
-  `~/premigration/arden-franklin-setup/network-before-arden-franklin-2026-12-06-1638.sql`
-  (production then had blog IDs 1–4, so The Arden becomes blog 5). The site is created on the
-  **staging host** at `/arden-franklin/` and stays there, out of search, until the cutover.
-  Still to do: the `ARDEN_THEME_PATH` / `ARDEN_SITE_URL` secrets, John creating the site, merging
-  the workflow, activating the theme, inserting the page, Rob's FluentSMTP connection for
-  `thearden@spgnj.com`, and the `theardennj.com` cutover (go-live.md).
+- **Staged on Cloudways (2026-12-06).** Site **5** at `https://wordpress-1661870-6622382.cloudwaysapps.com/arden-franklin/` (staging
+  host, `blog_public` 0, timezone America/New_York, starter post and page deleted). Theme 1.0.0
+  deployed by `deploy-arden.yml` (#72) and enabled for blog 5 only. Page **5** "Home" inserted from
+  `arden-franklin/page-coming-soon` as the front page (Block Canvas). Secrets `ARDEN_THEME_PATH`
+  and `ARDEN_SITE_URL` (the staging URL until the cutover). Network backup taken first:
+  `~/premigration/arden-franklin-setup/network-before-arden-franklin-2026-12-06-1638.sql`.
+- **Staging QA:** every section and the full page are pixel-identical to Local at 390 and 1440px
+  (4,934 / 6,103 px tall), with no console errors or failed requests; the deploy smoke test is
+  green. `site-qa.py` cannot open the staging host (certificate name mismatch), so the check ran
+  with certificate errors ignored. The lead path was proved on the server with **all mail
+  short-circuited** (a real submission would have emailed Sterling's inbox through the default
+  Rivergate connection): the lead saved, the team email and HTML thank-you were routed correctly,
+  From was `thearden@spgnj.com`; the test lead was then deleted, so Leads starts empty. Team lead
+  emails also BCC John while the network's `sterling_lead_bcc` option is set.
+- **Still to do:** John opens page 5 in the editor and confirms 0 invalid blocks; Rob adds the
+  FluentSMTP connection for `thearden@spgnj.com` (then set `ARDEN_MAIL_FROM` to his exact sender,
+  bump, deploy, and send one real test); Nina's go-ahead; who controls DNS for `theardennj.com`;
+  the cutover (go-live.md §6), including `ARDEN_SITE_URL` → `https://theardennj.com`, the
+  Search Console token and `scripts/maintenance/sites.txt`. The staging link shows a certificate
+  warning, so it is for internal review only, not for Nina.
 
 ### Open — The Arden
 
@@ -838,6 +849,7 @@ rebuilt from patterns, re-apply them.
 | site 3 (Bellclair) | 2026-10-15 — domain cutover: 56 staging URLs on the live pages (114 including revisions) rewritten to `https://bellclair.com` (`guid` left alone) | `~/premigration/domain-cutover/site3-bellclair-2026-10-15-1815.sql` |
 | 6–9 (Bellclair) | 2026-10-14 — repaired block-comment escapes that the setup script stripped (OPERATIONS trap 10: the Availability hero read "Pricing u0026 Online Applications"); office hours (6) and lease termination (9) swapped in | `~/premigration/bellclair-setup/site3-before-repair-2026-10-14-2243.sql` + per-page `post-<id>-*.html` |
 | 6 (Bellclair Home) | 2026-10-15 — "By appointment only" added above the hours, and the six community cards replaced. The first attempt dropped the last old card's closing tag, so the page stopped rendering after the hours (contact form and cards missing) for a few minutes. It was restored from the backup and re-applied with a structure check (`restore-and-swap-home.php`: same top-level blocks, balanced block comments, nothing unparsed) | `~/premigration/bellclair-setup/post-6-home-20261015-215218.html` |
+| site 5 (The Arden) | 2026-12-06 — site created on the staging host (`/arden-franklin/`, `blog_public` 0, timezone America/New_York) by WP-CLI; "Hello world!" (1) and "Sample Page" (2) deleted; theme enabled for blog 5 only; page 5 "Home" inserted from `arden-franklin/page-coming-soon` as the front page. A test lead (6) was created and deleted with mail short-circuited | `~/premigration/arden-franklin-setup/network-before-arden-franklin-2026-12-06-1638.sql` |
 | site 4 (Riverbend) | 2026-11-10 — site created on the staging host (`/riverbend-florhampark/`, `blog_public` 0); theme enabled for blog 4 only; pages 4–7 inserted from patterns | `~/premigration/riverbend-setup/network-before-riverbend-2026-11-10-0254.sql` |
 | site 4 (Riverbend) | 2026-11-30 — domain cutover: `wp_blogs` row 4 set to `riverbendatflorhampark.com` `/` by WP-CLI (not in Network Admin); 11 staging URLs rewritten to `https://riverbendatflorhampark.com` (2 in options = `home`/`siteurl`, 9 in page content; JSON-escaped form 0; `guid` left alone); "Hello world!" (1) and "Sample Page" (2) trashed | `~/premigration/domain-cutover/wordpress-1661870-6622382-cloudwaysapps-com-riverbend-florhampark-20261130-190041.sql` |
 | 4–7 (Riverbend) | 2026-11-16 — copy trim: 15 text-only edits (Home 3, Availability 3, Gallery 2, Residents 7) via `prod.sh edit`; structure check passed on each. Mirrored in the patterns and preview, so a re-insert keeps them | `~/premigration/riverbend-copy/site4-riverbend-20261117-005408.sql` (blog 4 tables) + `~/premigration/edits/blog4-post{4,5,6,7}-20261117-*.html` |
