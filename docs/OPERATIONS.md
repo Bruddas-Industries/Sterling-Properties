@@ -46,7 +46,7 @@ domain cutover runbook before moving a site onto its own domain.
 
 ## Deploying
 
-`.github/workflows/deploy-rivergate.yml`, `deploy-bellclair.yml` and `deploy-riverbend.yml` deploy automatically, each
+`.github/workflows/deploy-rivergate.yml`, `deploy-bellclair.yml`, `deploy-riverbend.yml` and `deploy-arden.yml` deploy automatically, each
 watching only its own theme folder. There is no manual step and
 **theme files must never be edited on the server** — the next deploy overwrites them.
 
