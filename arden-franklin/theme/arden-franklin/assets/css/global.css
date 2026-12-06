@@ -3471,7 +3471,7 @@ html, body { overflow-x: clip; }
 
 
 /* ==========================================================================
-   29n. COMING-SOON SPLASH (index.html until the full site launches)
+   29n. COMING-SOON SPLASH (the preview index.html and the WordPress splash)
    ==========================================================================
    One page: a dark brand hero (no photography exists yet, so the hero is the
    logo on espresso over the contour-line texture), an introduction, the
@@ -3808,6 +3808,68 @@ html, body { overflow-x: clip; }
   .splash-hero__content > *,
   .splash-hero__scroll::after { animation: none; }
 }
+
+
+/* ==========================================================================
+   29o. SPLASH ON WORDPRESS — block bridges
+   ==========================================================================
+   The WordPress splash builds the preview's markup from core blocks
+   (patterns/parts/*.php) plus three dynamic blocks (hero, places, form).
+   These rules close the gaps; the static preview never matches them.
+   ========================================================================== */
+
+/* Groups used as grid items keep the generic .wp-block-group auto margin from
+   section 13, which collapses them to fit-content (see section 28). */
+.splash-intro__grid > .wp-block-group,
+.splash-features__grid > .wp-block-group,
+.splash-setting__grid > .wp-block-group,
+.splash-interest__grid > .wp-block-group,
+.splash-interest__facts > .wp-block-group {
+  margin-inline: 0;
+  max-width: none;
+}
+
+/* The features band's contour texture. On the preview it is an empty
+   .splash-pattern div; here it is the section's ::before, so the editor has
+   no empty block for the client to click into. Same settings as 29n. */
+.has-splash-pattern::before {
+  content: '';
+  position: absolute;
+  inset: -4%;
+  z-index: -1;
+  background: url("../images/texture/contours.svg") 70% 30% / cover no-repeat;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+/* Brand dividers are core Separators: left-aligned like the preview's <div>. */
+.splash-intro .wp-block-separator.divider,
+.splash-features .wp-block-separator.divider,
+.splash-setting .wp-block-separator.divider,
+.splash-interest .wp-block-separator.divider { margin-inline: 0; }
+
+/* The faint "ar" mark is a core Image: the class lands on the <figure>. */
+.wp-block-image.splash-intro__mark { margin: 0; }
+.wp-block-image.splash-intro__mark img { width: 100%; height: auto; border-radius: 0; }
+
+/* The intro button sits in a core Buttons wrapper. Padding, not margin: a block
+   margin would collapse into the paragraph's, where the preview's inline button adds. */
+.splash-intro__body .wp-block-buttons { padding-top: var(--space-4); }
+
+/* Form result line (blocks/interest-form): a failed send or a missing field. */
+.splash-form__alert {
+  max-width: none;
+  margin: 0 0 var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid #9C4A3A;
+  background: #F8EFEC;
+  color: #7A3528;
+  font-size: var(--text-sm);
+}
+.splash-form__alert a { color: inherit; text-decoration: underline; }
+/* main.js moves focus to the result for screen readers; no ring on a message. */
+.splash-form__success:focus,
+.splash-form__alert:focus { outline: none; }
 
 
 /* ==========================================================================

@@ -1,0 +1,30 @@
+/*
+Theme Name:  The Arden Franklin Township
+Theme URI:   https://bruddaindustries.com
+Author:      Brudda's Industries
+Author URI:  https://bruddaindustries.com
+Description: Sterling Properties theme for The Arden, an active adult rental
+             community in Franklin Township, NJ. Forked from riverbend-florhampark
+             1.0.3 (Bellclair 1.1.4 lineage) and cut down to the coming-soon
+             splash. Pages are built with the native WordPress block editor
+             (Gutenberg): dynamic blocks + block patterns render the design, and
+             CSS custom properties in global.css re-skin the whole site.
+Version:     1.0.0
+License:     GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: arden-franklin
+Tags:        block-patterns, custom-colors, full-width-template, one-column, editor-style
+
+------------------------------------------------------------------------
+CUSTOMIZATION GUIDE
+------------------------------------------------------------------------
+All design tokens live in: assets/css/global.css
+  — Change --color-primary to swap the accent color
+  — Change --font-heading / --font-body to swap typefaces
+    (and ARDEN_FONTS_URL in functions.php while the Google Fonts
+    stand-ins are in use)
+
+The splash is built from the "Arden Page — Coming Soon" block pattern + the
+arden/* dynamic blocks (blocks/). Editor presets live in theme.json.
+------------------------------------------------------------------------
+*/

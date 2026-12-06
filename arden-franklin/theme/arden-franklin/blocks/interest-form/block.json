@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "arden/interest-form",
+	"title": "Arden Interest-List Form",
+	"category": "arden",
+	"icon": "email",
+	"description": "The interest-list form card. Every submission is saved under Leads, emailed to the leasing team, and answered with the thank-you email.",
+	"keywords": [ "form", "interest", "inquiry", "lead", "contact" ],
+	"supports": { "html": false, "multiple": false },
+	"attributes": {
+		"title":          { "type": "string", "default": "Inquire for more information" },
+		"intro":          { "type": "string", "default": "Fields marked * are required." },
+		"buttonLabel":    { "type": "string", "default": "Join the Interest List" },
+		"finePrint":      { "type": "string", "default": "We'll only use your details to send you news about The Arden." },
+		"successHeading": { "type": "string", "default": "Thank you" },
+		"successText":    { "type": "string", "default": "You’re on The Arden’s interest list. Our leasing team will be in touch as soon as floor plans, pricing and leasing dates are available." },
+		"recipientEmail": { "type": "string", "default": "" }
+	},
+	"render": "file:./render.php"
+}

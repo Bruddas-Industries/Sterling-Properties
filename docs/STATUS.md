@@ -48,7 +48,7 @@ Property #1 of 10. **Live at `https://rivergatenj.com`** since the 2026-10-01 do
   as native block patterns + dynamic blocks
 
 Bellclair (below) is property #2. Riverbend (below that) is property #3, live at riverbendatflorhampark.com since 2026-11-30.
-The Arden (below that) is property #4, with a coming-soon splash page in client review. The other
+The Arden (below that) is property #4: its coming-soon splash is approved and running on WordPress locally, with Cloudways next. The other
 six have not been started. Everything in
 `OPERATIONS.md` and the conventions in `CLAUDE.md` is written to be inherited by those forks.
 
@@ -618,10 +618,16 @@ then the official website closer to the end of December.** She describes a splas
 page of a website with general information and more of a COMING SOON vibe. 'Inquire here for
 more information' etc.", and points to Blue Hill's (`bluehillnj.com`) as the example.
 
-**Stage: coming-soon splash in client review; round 4 of revisions done (2026-11-24).** The page
+**Stage: splash approved; on WordPress locally (2026-12-05), Cloudways next.** The client approved
+the round-4 design, and John decided the splash launches on the multisite as a one-page Arden site
+(it does not stay static). Order from here: stage 5 (deploy workflow, Cloudways site, page), then
+Rob sets up SMTP for `thearden@spgnj.com`, then the `theardennj.com` cutover. The full site follows
+later, built from the other properties' templates. See **"The WordPress splash"** below.
+
+**The static preview** (round 4 of revisions, 2026-11-24): the page
 is `arden-franklin/preview/index.html` (built 2026-11-13, PR #60). It is a single page; there are
 no Residents, Availability or Gallery pages yet. `theme/arden-franklin/` holds only `assets/`
-(`global.css`, logos, site icons, the share image, the contour-line texture, the email header and the fonts README).
+(`global.css`, logos, site icons, the share image, the contour-line texture, the email header and the fonts README) at the time; the WordPress theme now sits around those assets.
 The client link is `https://arden-franklin-preview.vercel.app/` (Vercel project
 `arden-franklin-preview`, Root Directory `arden-franklin/`), sent to Nina 2026-11-14. Her first
 reaction: "we love the modern background design and neutral colors."
@@ -731,11 +737,55 @@ HOPA status unless Sterling supplies the wording.
   29n onward the splash components (`.splash-*`, including `.splash-pattern`). Riverbend's wave divider, wave
   texture and shuttle band are gone.
 - `preview/site.js` is cut down to the header, smooth scrolling, scroll reveal and the form. The
-  form shows a thank-you state and sends nothing; on WordPress it becomes a lead form (theme
-  1.18's Leads). There is no inquiry pop-up: the whole page is the inquiry.
+  form shows a thank-you state and sends nothing; on WordPress it is the `arden/interest-form`
+  lead form (below). There is no inquiry pop-up: the whole page is the inquiry.
 - Site icons are the espresso "ar" mark on Stone, opaque (32–512px); the 1200×630 share image is
   the hero (logo, "Coming Soon", "An Active Adult Rental Community · Franklin Township, NJ") on the
   contour lines, rendered from HTML with Playwright (round 4).
+
+### The WordPress splash (theme 1.0.0, 2026-12-05)
+
+`arden-franklin/theme/arden-franklin/`, forked from **Riverbend 1.0.3** rather than Bellclair:
+Riverbend is Bellclair 1.1.4 plus the per-property send-as address, and Arden's `global.css`
+already came from Riverbend's. Cut down to the one page. **Dropped** (bring them back from
+Riverbend for the December site): all nine of Riverbend's blocks, the overlay nav and nav walker,
+menus, the amenity / floor-plan CPTs and ACF JSON, the inquiry pop-up, the Matterport and
+floor-plan lightboxes, the full-width template, the legacy-URL redirects (theardennj.com has no
+old site), Riverbend's Search Console file, and every Riverbend pattern but the Sterling banner.
+
+- **Page:** pattern `arden-franklin/page-coming-soon` = `arden/splash-hero` (dynamic: the
+  decorative layers and fixed logo; its lines and buttons are sidebar fields) + intro, features,
+  setting and interest-list patterns (core blocks on the 29n classes) + `arden/splash-places`
+  (dynamic: the three places with their fixed line icons) + `arden/interest-form` (dynamic) +
+  the Sterling banner. Every section is move/remove-locked. The features band's contour texture is
+  a `::before` (`.has-splash-pattern`) rather than an empty block. New bridges: `global.css` 29o.
+- **Form → Leads:** every submission is saved as a private `ar_lead` (Leads in wp-admin) before
+  it is emailed to `ARDEN_LEADS_TO` (`thearden@spgnj.com`; the block's sidebar can override it).
+  The honeypot and 3-second timing checks send bots to the Trash, unemailed, and show them success.
+- **Auto-responder** (`inc/autoresponder.php`, template `inc/emails/inquiry-thank-you.php`, built
+  by script from the approved sample so the markup is identical): the visitor gets the HTML
+  thank-you plus a plain-text part, Reply-To The Arden. Sent only when the team email went
+  through, so nobody sees an error and a thank-you for the same submission. Images load from the
+  live theme folder at send time, so nothing needs repointing at the cutover. The result shows in
+  each lead's Submission box. Off switch: the `arden_autoresponder_enabled` filter.
+- **`ARDEN_MAIL_FROM` is `thearden@spgnj.com`,** lower case. FluentSMTP matches the sender exactly
+  and case-sensitively, and Rob capitalised the other three, so **set the constant to exactly what
+  he saves** before testing mail on production.
+- **SEO:** the preview's approved title, description and share copy, and JSON-LD with the address,
+  email and Nina's amenity/unit lists. No phone, hours or geo (none confirmed). No Search Console
+  token: The Arden gets its own at go-live.
+- **Local:** blog 5, `http://sterling-network.local/arden-franklin/`, front page = page 3 "Home"
+  (Block Canvas). Timezone America/New_York.
+- **QA (2026-12-05):** page heights match the preview **exactly** at 390, 900 and 1440px (every
+  section measured, reveal forced on); no console errors, failed requests or sideways scroll. The
+  editor opens with 68 blocks, 0 invalid. A real browser submission saved the lead, showed the
+  thank-you with focus on it, and delivered both emails to Mailpit (team email Reply-To the
+  visitor; auto-reply with the first name, all five fields and theme-hosted images). A sub-3-second
+  submission went to the Trash with no email. Known difference: the Sterling banner's ghost button
+  is 15px wider than the preview's (the shared button bridge; same height).
+- **Not done yet (stage 5):** `deploy-arden.yml` and its `ARDEN_THEME_PATH` / `ARDEN_SITE_URL`
+  secrets, the Cloudways site, inserting the page there, Rob's FluentSMTP connection for
+  `thearden@spgnj.com`, and the `theardennj.com` cutover (go-live.md).
 
 ### Open — The Arden
 
@@ -758,11 +808,10 @@ before launch; the leasing or opening timeline; Rob's SMTP set-up for `thearden@
 and whether they want the HTML auto-responder template; any renderings, floor plans or site photography; web licences for Ansam and
 Mont; and who controls DNS for `theardennj.com`.
 
-**Next:** merge round 3 so the client link updates, and send Nina the changelog and the two
-pattern screenshots. Further revision
-rounds use **edit-site-dev**. For the go-live of the splash itself, decide with John whether it goes
-onto the multisite as a one-page Arden site (the splash as a page pattern) or stays static until
-the December site.
+**Next:** stage 5 for the splash (go-live.md): the deploy workflow, the Cloudways site and page,
+then Rob's SMTP, then the domain. **A copy change now goes in two places,** the preview and the
+theme's patterns or block defaults, and once the page exists on Cloudways in a third (patterns
+are copy-on-insert).
 
 ---
 
