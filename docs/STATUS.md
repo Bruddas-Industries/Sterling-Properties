@@ -618,7 +618,7 @@ then the official website closer to the end of December.** She describes a splas
 page of a website with general information and more of a COMING SOON vibe. 'Inquire here for
 more information' etc.", and points to Blue Hill's (`bluehillnj.com`) as the example.
 
-**Stage: splash staged on the Cloudways host (2026-12-06); waiting on Rob's SMTP, Nina's go-ahead and the cutover.** The client approved
+**Stage: splash staged on the Cloudways host (2026-12-06); go-live planned for Monday 2026-12-07, or as soon as Rob has SMTP configured.** The client approved
 the round-4 design, and John decided the splash launches on the multisite as a one-page Arden site
 (it does not stay static). Order from here: stage 5 (deploy workflow, Cloudways site, page), then
 Rob sets up SMTP for `thearden@spgnj.com`, then the `theardennj.com` cutover. The full site follows
@@ -797,12 +797,34 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
   Rivergate connection): the lead saved, the team email and HTML thank-you were routed correctly,
   From was `thearden@spgnj.com`; the test lead was then deleted, so Leads starts empty. Team lead
   emails also BCC John while the network's `sterling_lead_bcc` option is set.
-- **Still to do:** John opens page 5 in the editor and confirms 0 invalid blocks; Rob adds the
-  FluentSMTP connection for `thearden@spgnj.com` (then set `ARDEN_MAIL_FROM` to his exact sender,
-  bump, deploy, and send one real test); Nina's go-ahead; who controls DNS for `theardennj.com`;
-  the cutover (go-live.md §6), including `ARDEN_SITE_URL` → `https://theardennj.com`, the
-  Search Console token and `scripts/maintenance/sites.txt`. The staging link shows a certificate
-  warning, so it is for internal review only, not for Nina.
+- **Editor check passed (John, 2026-12-06):** page 5 opens in the block editor with 0 invalid blocks.
+- **Sent 2026-12-06 (John):** to Nina, the launch plan and an **amended SOW that includes The
+  Arden**; to Rob, the request for a FluentSMTP connection for `thearden@spgnj.com`.
+- **Go-live plan: Monday 2026-12-07,** or as soon as Rob has SMTP configured, with the DNS switch
+  the same day. If SMTP is not ready, launch anyway: every inquiry is still saved under Leads, and
+  mail goes out through the default (Rivergate) FluentSMTP connection, so the team notification
+  still reaches `thearden@spgnj.com`, but under Rivergate's sender name, as does the visitor's
+  thank-you, until The Arden's own connection exists.
+- **Needed before the switch:** who controls DNS for `theardennj.com` (`@` A → `142.93.71.107`,
+  `www` CNAME → `@`); and from Rob, the sender exactly as saved in FluentSMTP, capitals included.
+- **Cutover runbook (go-live.md §5–6):**
+  1. When Rob is done: set `ARDEN_MAIL_FROM` to his exact sender, bump `ARDEN_VERSION`, deploy,
+     and send one real test inquiry (team email + thank-you).
+  2. DNS (Sterling's DNS contact): the two records above; remove any parked records.
+  3. John: Network Admin → Sites → Edit site 5 to `theardennj.com` `/`; Cloudways → Domain
+     Management adds `theardennj.com` and `www`; SSL reissued with **every existing property
+     domain plus both new ones**.
+  4. Back up site 5, then `search-replace` `https://wordpress-1661870-6622382.cloudwaysapps.com/arden-franklin`
+     → `https://theardennj.com` (dry run first, JSON-escaped form too; `--skip-columns=guid`).
+  5. `wp rewrite flush`, purge every hostname involved, and crawl for leftover `cloudwaysapps`.
+  6. `ARDEN_SITE_URL` → `https://theardennj.com` (with `MSYS_NO_PATHCONV=1`), then a manual
+     workflow run that must go green with strict TLS.
+  7. `blog_public 1`; check `robots.txt` lists `wp-sitemap.xml`.
+  8. Search Console: John creates the URL-prefix property; its token goes in `inc/seo.php`.
+  9. Verify with `site-qa.py https://theardennj.com/`, plus `www` → apex and `http` → `https`.
+  10. Add The Arden to `scripts/maintenance/sites.txt`; record the cutover here and in
+      OPERATIONS (network table, TLS list) and README.
+  The staging link shows a certificate warning, so it is for internal review only, not for Nina.
 
 ### Open — The Arden
 
@@ -820,13 +842,12 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
   all submissions collected plus an auto-responder; the delivery route waits on Rob (SMTP for
   `thearden@spgnj.com`).
 
-**Waiting on Nina:** the leasing phone; whether a leasing office or sales centre will be open
-before launch; the leasing or opening timeline; Rob's SMTP set-up for `thearden@spgnj.com`
-and whether they want the HTML auto-responder template; any renderings, floor plans or site photography; web licences for Ansam and
+**Waiting on Nina:** confirmation of the Monday (2026-12-07) launch and of the amended SOW; the
+leasing phone; whether a leasing office or sales centre will be open before launch; the leasing or
+opening timeline; Rob's SMTP set-up for `thearden@spgnj.com` (requested 2026-12-06); any renderings, floor plans or site photography; web licences for Ansam and
 Mont; and who controls DNS for `theardennj.com`.
 
-**Next:** stage 5 for the splash (go-live.md): the deploy workflow, the Cloudways site and page,
-then Rob's SMTP, then the domain. **A copy change now goes in two places,** the preview and the
+**Next:** the Monday go-live: the cutover runbook above, starting with Rob's SMTP if it is ready. **A copy change now goes in two places,** the preview and the
 theme's patterns or block defaults, and once the page exists on Cloudways in a third (patterns
 are copy-on-insert).
 
