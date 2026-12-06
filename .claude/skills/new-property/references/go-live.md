@@ -17,7 +17,10 @@ Copy `.github/workflows/deploy-bellclair.yml` to `deploy-<name>.yml` and change:
 **Never point a workflow at another property's theme path.** The rsync runs with `--delete`
 and would wipe that theme. That is why the path guard exists.
 
-The user sets the secrets:
+Set the secrets (the user, or you when asked). **In Git Bash, prefix `MSYS_NO_PATHCONV=1`:**
+otherwise Git Bash rewrites the `/home/...` path into a Windows path (`C:/Program Files/Git/home/...`),
+the path guard still passes because the suffix is right, and rsync fails with `mkdir ... No such
+file or directory`. Then do a `dry_run` workflow run before the first real one.
 - `gh secret set <NAME>_THEME_PATH` =
   `/home/master/applications/xhxwssuusk/public_html/wp-content/themes/<slug>`
 - `gh secret set <NAME>_SITE_URL` = the staging URL for now
