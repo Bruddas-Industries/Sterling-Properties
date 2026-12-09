@@ -48,7 +48,7 @@ Property #1 of 10. **Live at `https://rivergatenj.com`** since the 2026-10-01 do
   as native block patterns + dynamic blocks
 
 Bellclair (below) is property #2. Riverbend (below that) is property #3, live at riverbendatflorhampark.com since 2026-11-30.
-The Arden (below that) is property #4: its coming-soon splash is approved and staged on the Cloudways host (site 5), waiting on SMTP and the domain cutover. The other
+The Arden (below that) is property #4: its coming-soon splash is live at theardennj.com since 2026-12-09; Rob's SMTP connection and the Search Console token are still open. The other
 six have not been started. Everything in
 `OPERATIONS.md` and the conventions in `CLAUDE.md` is written to be inherited by those forks.
 
@@ -618,11 +618,10 @@ then the official website closer to the end of December.** She describes a splas
 page of a website with general information and more of a COMING SOON vibe. 'Inquire here for
 more information' etc.", and points to Blue Hill's (`bluehillnj.com`) as the example.
 
-**Stage: splash staged on the Cloudways host (2026-12-06); go-live planned for Monday 2026-12-07, or as soon as Rob has SMTP configured.** The client approved
+**Stage: splash live at `https://theardennj.com` since the 2026-12-09 domain cutover (see "Domain cutover — theardennj.com" below).** Indexable; Search Console not verified yet; mail still goes through the default (Rivergate) FluentSMTP connection until Rob adds The Arden's. The client approved
 the round-4 design, and John decided the splash launches on the multisite as a one-page Arden site
-(it does not stay static). Order from here: stage 5 (deploy workflow, Cloudways site, page), then
-Rob sets up SMTP for `thearden@spgnj.com`, then the `theardennj.com` cutover. The full site follows
-later, built from the other properties' templates. See **"The WordPress splash"** below.
+(it does not stay static). The domain went live before Rob's SMTP connection, as planned. The full
+site follows later, built from the other properties' templates. See **"The WordPress splash"** below.
 
 **The static preview** (round 4 of revisions, 2026-11-24): the page
 is `arden-franklin/preview/index.html` (built 2026-11-13, PR #60). It is a single page; there are
@@ -644,7 +643,7 @@ reaction: "we love the modern background design and neutral colors."
   brush, Stone on Espresso), not a trace of it. It replaces the contour lines on the hero, the
   values band and the setting panel, and the share image. The hero has an espresso pool behind
   the logo so it stays legible at the higher opacity.
-- Domain bought: `theardennj.com` (DNS not set up yet; nothing on the page links it).
+- Domain bought: `theardennj.com` (pointed at the Cloudways server 2026-12-09).
 
 **Round 2 (John, 2026-11-16):**
 - **The Arden is a 55+ community** (confirmed by John). The page says so in the line under the
@@ -711,7 +710,7 @@ HOPA status unless Sterling supplies the wording.
 | Address | 100 Spangenburg Lane, Franklin Township, NJ 08873 | Nina, 2026-11-16 |
 | Email | `thearden@spgnj.com`. No phone number yet | Nina, 2026-11-16 |
 | Town | Franklin Township, NJ (Somerset County) | Branding proposal cover ("Sterling Pointe, Franklin Township") |
-| Domain | `theardennj.com`, bought by Sterling 2026-11-16; DNS not pointed anywhere yet | Branding proposal, page 2; Nina, 2026-11-16 |
+| Domain | `theardennj.com`, bought by Sterling 2026-11-16 (GoDaddy DNS); live 2026-12-09 | Branding proposal, page 2; Nina, 2026-11-16 |
 | Brand story | "Arden evokes a sense of natural beauty and timeless sophistication… from the wooded trails of Six Mile Run to the gardens and open green spaces of Colonial Park"; vibe board: "Calm, Comfortable, & Contemporary" | Branding proposal, pages 2–3 |
 | Palette | Espresso `#4B3D32`, Walnut `#675A49`, Sage Mountain `#999381`, Intrigue `#818981`, Stone `#CCC9C0`, plus white and black | Branding proposal, page 4 |
 | Typefaces | Ansam (headlines, tagline), Mont (headlines, sub-heads, body), Josefin Sans (sub-heads, body). The font packet also shows Craw Modern, with no stated use | Branding proposal, pages 4–5 |
@@ -805,9 +804,30 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
   mail goes out through the default (Rivergate) FluentSMTP connection, so the team notification
   still reaches `thearden@spgnj.com`, but under Rivergate's sender name, as does the visitor's
   thank-you, until The Arden's own connection exists.
-- **Needed before the switch:** who controls DNS for `theardennj.com` (`@` A → `142.93.71.107`,
-  `www` CNAME → `@`); and from Rob, the sender exactly as saved in FluentSMTP, capitals included.
-- **Cutover runbook (go-live.md §5–6):**
+- **Domain cutover — theardennj.com (2026-12-09, about 11:30–11:50 ET).** Launched before Rob's
+  SMTP connection, as planned.
+  - **DNS** (GoDaddy, `ns15/16.domaincontrol.com`; John): `@` A → `142.93.71.107` added; `www` was
+    already a CNAME to `@`. GoDaddy's parking was a separate A record shown as "Parked" (it served
+    `3.33.130.190` and `15.197.148.33`, a `/lander` redirect) and had to be deleted as well; with it
+    still there, two visitors in three got the parking page. No MX records (mail is on `spgnj.com`).
+  - **WordPress** (WP-CLI): backups first, in `~/premigration/arden-domain-cutover/` (site 5's tables,
+    and `wp_blogs`/`wp_site`/`wp_sitemeta`). `update_blog_details(5)` → `theardennj.com` `/`;
+    `search-replace 'https://wordpress-1661870-6622382.cloudwaysapps.com/arden-franklin' 'https://theardennj.com' --skip-columns=guid`
+    made **3** replacements (`home`, `siteurl`, and the intro mark's image in page 5; JSON-escaped
+    form 0). Rewrite rules flushed; object cache flushed (network-wide); `blog_public` 1.
+  - **Cloudways** (Claude, through John's Chrome session): Domain Management adds `theardennj.com`
+    and `www.theardennj.com` (no Cloudflare); the Let's Encrypt cert reissued with **8 names**
+    (the 6 existing plus both Arden names), new expiry 2027-03-09. Until the domain was added there,
+    the server answered 403 for it.
+  - **Verified:** all four property homepages 200 with strict TLS; `http://` and `www` 301 to
+    `https://theardennj.com/`; canonical `https://theardennj.com/`; no `cloudwaysapps` in the page;
+    `robots.txt` lists the sitemap, which lists `/`. `ARDEN_SITE_URL` → `https://theardennj.com`, and
+    a manual `deploy-arden.yml` run went green with strict TLS. `site-qa.py`: 6,103 / 5,921 / 4,934 px
+    at 390 / 900 / 1440, identical to staging. Added to `scripts/maintenance/sites.txt`.
+  - **Not done:** Rob's FluentSMTP connection, then `ARDEN_MAIL_FROM` to his exact sender, a bump,
+    a deploy and one real test inquiry; Search Console (John creates the URL-prefix property and
+    the token goes in `inc/seo.php`). No Maps key to update (the splash has no map).
+- **Cutover runbook as planned (go-live.md §5–6), kept for reference:**
   1. When Rob is done: set `ARDEN_MAIL_FROM` to his exact sender, bump `ARDEN_VERSION`, deploy,
      and send one real test inquiry (team email + thank-you).
   2. DNS (Sterling's DNS contact): the two records above; remove any parked records.
@@ -842,12 +862,11 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
   all submissions collected plus an auto-responder; the delivery route waits on Rob (SMTP for
   `thearden@spgnj.com`).
 
-**Waiting on Nina:** confirmation of the Monday (2026-12-07) launch and of the amended SOW; the
-leasing phone; whether a leasing office or sales centre will be open before launch; the leasing or
-opening timeline; Rob's SMTP set-up for `thearden@spgnj.com` (requested 2026-12-06); any renderings, floor plans or site photography; web licences for Ansam and
-Mont; and who controls DNS for `theardennj.com`.
+**Waiting on Nina:** sign-off on the amended SOW; the leasing phone; whether a leasing office or sales centre will be open before launch; the leasing or
+opening timeline; Rob's SMTP set-up for `thearden@spgnj.com` (requested 2026-12-06); any renderings, floor plans or site photography; and web licences for Ansam and
+Mont.
 
-**Next:** the Monday go-live: the cutover runbook above, starting with Rob's SMTP if it is ready. **A copy change now goes in two places,** the preview and the
+**Next:** Rob's SMTP connection (then `ARDEN_MAIL_FROM`, bump, deploy, one real test) and the Search Console token; then the full site, due end of December. **A copy change now goes in two places,** the preview and the
 theme's patterns or block defaults, and once the page exists on Cloudways in a third (patterns
 are copy-on-insert).
 
@@ -871,6 +890,7 @@ rebuilt from patterns, re-apply them.
 | 6–9 (Bellclair) | 2026-10-14 — repaired block-comment escapes that the setup script stripped (OPERATIONS trap 10: the Availability hero read "Pricing u0026 Online Applications"); office hours (6) and lease termination (9) swapped in | `~/premigration/bellclair-setup/site3-before-repair-2026-10-14-2243.sql` + per-page `post-<id>-*.html` |
 | 6 (Bellclair Home) | 2026-10-15 — "By appointment only" added above the hours, and the six community cards replaced. The first attempt dropped the last old card's closing tag, so the page stopped rendering after the hours (contact form and cards missing) for a few minutes. It was restored from the backup and re-applied with a structure check (`restore-and-swap-home.php`: same top-level blocks, balanced block comments, nothing unparsed) | `~/premigration/bellclair-setup/post-6-home-20261015-215218.html` |
 | site 5 (The Arden) | 2026-12-06 — site created on the staging host (`/arden-franklin/`, `blog_public` 0, timezone America/New_York) by WP-CLI; "Hello world!" (1) and "Sample Page" (2) deleted; theme enabled for blog 5 only; page 5 "Home" inserted from `arden-franklin/page-coming-soon` as the front page. A test lead (6) was created and deleted with mail short-circuited | `~/premigration/arden-franklin-setup/network-before-arden-franklin-2026-12-06-1638.sql` |
+| site 5 (The Arden) | 2026-12-09 — domain cutover: `update_blog_details(5)` to `theardennj.com` `/` by WP-CLI (not in Network Admin); 3 staging URLs rewritten to `https://theardennj.com` (`home`, `siteurl`, 1 in page 5; JSON-escaped form 0; `guid` left alone); `blog_public` 1; rewrite rules and object cache flushed | `~/premigration/arden-domain-cutover/wordpress-1661870-6622382-cloudwaysapps-com-arden-franklin--20261209-164050.sql`, `network-wp_blogs-20261209-164052.sql` |
 | site 4 (Riverbend) | 2026-11-10 — site created on the staging host (`/riverbend-florhampark/`, `blog_public` 0); theme enabled for blog 4 only; pages 4–7 inserted from patterns | `~/premigration/riverbend-setup/network-before-riverbend-2026-11-10-0254.sql` |
 | site 4 (Riverbend) | 2026-11-30 — domain cutover: `wp_blogs` row 4 set to `riverbendatflorhampark.com` `/` by WP-CLI (not in Network Admin); 11 staging URLs rewritten to `https://riverbendatflorhampark.com` (2 in options = `home`/`siteurl`, 9 in page content; JSON-escaped form 0; `guid` left alone); "Hello world!" (1) and "Sample Page" (2) trashed | `~/premigration/domain-cutover/wordpress-1661870-6622382-cloudwaysapps-com-riverbend-florhampark-20261130-190041.sql` |
 | 4–7 (Riverbend) | 2026-11-16 — copy trim: 15 text-only edits (Home 3, Availability 3, Gallery 2, Residents 7) via `prod.sh edit`; structure check passed on each. Mirrored in the patterns and preview, so a re-insert keeps them | `~/premigration/riverbend-copy/site4-riverbend-20261117-005408.sql` (blog 4 tables) + `~/premigration/edits/blog4-post{4,5,6,7}-20261117-*.html` |

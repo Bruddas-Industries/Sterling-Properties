@@ -16,7 +16,7 @@ GitHub repo secrets, and hosting logins in the Cloudways panel.
 | Host | **Cloudways** (DigitalOcean) |
 | Server size | 2 GB RAM, 1 CPU, 25 GB disk (scaled up from 1 GB on 2026-12-06: the 1 GB box had ~60 MB free and MariaDB almost entirely in swap. DigitalOcean servers cannot be scaled back down) |
 | App URL | `https://wordpress-1661870-6622382.cloudwaysapps.com` — network root + Network Admin only; its TLS cert no longer matches (see Domain cutover) |
-| TLS | One Let's Encrypt cert for the app, listing every property domain (rivergatenj.com, bellclair.com, riverbendatflorhampark.com, each with www). Adding a domain = add it to that list in Cloudways → SSL Certificate and save; never drop the others |
+| TLS | One Let's Encrypt cert for the app, listing every property domain (rivergatenj.com, bellclair.com, riverbendatflorhampark.com, theardennj.com, each with www: 8 names since 2026-12-09). Adding a domain = add it to that list in Cloudways → SSL Certificate and save; never drop the others |
 | SSH | `master_avjztmdgms@142.93.71.107` |
 | App root | `/home/master/applications/xhxwssuusk/public_html` |
 | Stack | WordPress 7.0.5, PHP 8.2.33, MariaDB 10.11, nginx |
@@ -35,7 +35,7 @@ copy it from the panel if it ever changes.
 | 2 | `rivergatenj.com` `/` (was `/rivergate-bordentown/`) | Rivergate Bordentown |
 | 3 | `bellclair.com` `/` (was staging host `/bellclair-montclair/`) | Bellclair at Montclair |
 | 4 | `riverbendatflorhampark.com` `/` (was staging host `/riverbend-florhampark/`) | Riverbend at Florham Park |
-| 5 | staging host `/arden-franklin/` (moves to `theardennj.com` at the cutover) | The Arden (coming-soon splash) |
+| 5 | `theardennj.com` `/` (was staging host `/arden-franklin/`) | The Arden (coming-soon splash) |
 
 Subdirectory multisite (`SUBDOMAIN_INSTALL` is `false`). `DOMAIN_CURRENT_SITE` is defined in
 `wp-config.php`, which is what makes core domain mapping work without `sunrise.php` — see the
