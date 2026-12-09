@@ -48,7 +48,7 @@ Property #1 of 10. **Live at `https://rivergatenj.com`** since the 2026-10-01 do
   as native block patterns + dynamic blocks
 
 Bellclair (below) is property #2. Riverbend (below that) is property #3, live at riverbendatflorhampark.com since 2026-11-30.
-The Arden (below that) is property #4: its coming-soon splash is live at theardennj.com since 2026-12-09; Rob's SMTP connection and the Search Console token are still open. The other
+The Arden (below that) is property #4: its coming-soon splash is live at theardennj.com since 2026-12-09, with its own mail connection and Search Console verified. The other
 six have not been started. Everything in
 `OPERATIONS.md` and the conventions in `CLAUDE.md` is written to be inherited by those forks.
 
@@ -618,7 +618,7 @@ then the official website closer to the end of December.** She describes a splas
 page of a website with general information and more of a COMING SOON vibe. 'Inquire here for
 more information' etc.", and points to Blue Hill's (`bluehillnj.com`) as the example.
 
-**Stage: splash live at `https://theardennj.com` since the 2026-12-09 domain cutover (see "Domain cutover — theardennj.com" below).** Indexable; Search Console not verified yet; mail still goes through the default (Rivergate) FluentSMTP connection until Rob adds The Arden's. The client approved
+**Stage: splash live at `https://theardennj.com` since the 2026-12-09 domain cutover (see "Domain cutover — theardennj.com" below).** Indexed; Search Console verified by HTML tag (theme 1.0.1, 2026-12-09); mail sends through The Arden's own FluentSMTP connection. The client approved
 the round-4 design, and John decided the splash launches on the multisite as a one-page Arden site
 (it does not stay static). The domain went live before Rob's SMTP connection, as planned. The full
 site follows later, built from the other properties' templates. See **"The WordPress splash"** below.
@@ -767,12 +767,15 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
   through, so nobody sees an error and a thank-you for the same submission. Images load from the
   live theme folder at send time, so nothing needs repointing at the cutover. The result shows in
   each lead's Submission box. Off switch: the `arden_autoresponder_enabled` filter.
-- **`ARDEN_MAIL_FROM` is `thearden@spgnj.com`,** lower case. FluentSMTP matches the sender exactly
-  and case-sensitively, and Rob capitalised the other three, so **set the constant to exactly what
-  he saves** before testing mail on production.
+- **`ARDEN_MAIL_FROM` is `thearden@spgnj.com`,** lower case, and Rob saved The Arden's FluentSMTP
+  connection ("The Arden Website Lead", checked 2026-12-09) with exactly that sender, so no change
+  was needed (unlike the other three, which he capitalised). If he ever re-saves it with capitals,
+  change the constant to match. **No real test inquiry has been sent yet** (John, 2026-12-09: not
+  now); it would email Sterling's inbox.
 - **SEO:** the preview's approved title, description and share copy, and JSON-LD with the address,
-  email and Nina's amenity/unit lists. No phone, hours or geo (none confirmed). No Search Console
-  token: The Arden gets its own at go-live.
+  email and Nina's amenity/unit lists. No phone, hours or geo (none confirmed). Search Console:
+  URL-prefix property `https://theardennj.com/`, HTML-tag method, verified 2026-12-09 (theme 1.0.1,
+  #76; front page only); `wp-sitemap.xml` submitted. Never remove the tag.
 - **Local:** blog 5, `http://sterling-network.local/arden-franklin/`, front page = page 3 "Home"
   (Block Canvas). Timezone America/New_York.
 - **QA (2026-12-05):** page heights match the preview **exactly** at 390, 900 and 1440px (every
@@ -824,9 +827,12 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
     `robots.txt` lists the sitemap, which lists `/`. `ARDEN_SITE_URL` → `https://theardennj.com`, and
     a manual `deploy-arden.yml` run went green with strict TLS. `site-qa.py`: 6,103 / 5,921 / 4,934 px
     at 390 / 900 / 1440, identical to staging. Added to `scripts/maintenance/sites.txt`.
-  - **Not done:** Rob's FluentSMTP connection, then `ARDEN_MAIL_FROM` to his exact sender, a bump,
-    a deploy and one real test inquiry; Search Console (John creates the URL-prefix property and
-    the token goes in `inc/seo.php`). No Maps key to update (the splash has no map).
+  - **Afterwards, the same day:** Rob's FluentSMTP connection was already in place, with the
+    sender matching `ARDEN_MAIL_FROM` exactly. Search Console property created and verified through
+    John's Chrome session, the tag shipped as theme 1.0.1 (#76), and the sitemap submitted (it showed
+    "Couldn't fetch" at first, the usual state right after a submission; it serves 200 to
+    Googlebot). No Maps key to update (the splash has no map). Still not done: one real test
+    inquiry, when John wants it.
 - **Cutover runbook as planned (go-live.md §5–6), kept for reference:**
   1. When Rob is done: set `ARDEN_MAIL_FROM` to his exact sender, bump `ARDEN_VERSION`, deploy,
      and send one real test inquiry (team email + thank-you).
@@ -863,10 +869,10 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
   `thearden@spgnj.com`).
 
 **Waiting on Nina:** sign-off on the amended SOW; the leasing phone; whether a leasing office or sales centre will be open before launch; the leasing or
-opening timeline; Rob's SMTP set-up for `thearden@spgnj.com` (requested 2026-12-06); any renderings, floor plans or site photography; and web licences for Ansam and
+opening timeline; any renderings, floor plans or site photography; and web licences for Ansam and
 Mont.
 
-**Next:** Rob's SMTP connection (then `ARDEN_MAIL_FROM`, bump, deploy, one real test) and the Search Console token; then the full site, due end of December. **A copy change now goes in two places,** the preview and the
+**Next:** one real test inquiry when John wants it; then the full site, due end of December. **A copy change now goes in two places,** the preview and the
 theme's patterns or block defaults, and once the page exists on Cloudways in a third (patterns
 are copy-on-insert).
 
