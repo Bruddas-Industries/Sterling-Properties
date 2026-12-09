@@ -39,7 +39,7 @@ Sterling Properties/
 | Rivergate Bordentown | `rivergate-bordentown` | Live — rivergatenj.com |
 | Bellclair at Montclair | `bellclair-montclair` | Live — bellclair.com |
 | Riverbend at Florham Park | `riverbend-florhampark` | Live — riverbendatflorhampark.com |
-| The Arden | `arden-franklin` | Coming-soon splash approved; on WordPress locally, Cloudways next; full site due end of December; domain theardennj.com |
+| The Arden | `arden-franklin` | Live — theardennj.com (coming-soon splash); full site due end of December |
 
 ## Quick Links
 

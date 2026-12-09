@@ -48,7 +48,7 @@ Sterling Properties/
 │   ├── theme/riverbend-florhampark/ ← WordPress theme, forked from Bellclair 1.1.4 (2026-11-09)
 │   └── preview/                     ← Client preview (forked from Bellclair's)
 │
-├── arden-franklin/                   ← Property #4 — The Arden; coming-soon splash approved, on WordPress locally
+├── arden-franklin/                   ← Property #4 — The Arden; coming-soon splash live at theardennj.com
 │   ├── theme/arden-franklin/        ← Splash-only WordPress theme, forked from Riverbend 1.0.3 (2026-12-05)
 │   └── preview/                     ← One-page splash (index.html); the full site follows in December
 │
