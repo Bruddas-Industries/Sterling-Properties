@@ -8,7 +8,7 @@
  * those back from Riverbend.
  */
 
-define( 'ARDEN_VERSION', '1.0.0' );
+define( 'ARDEN_VERSION', '1.0.1' );
 // This property's sending address. FluentSMTP picks its connection by matching
 // the From address against each connection's sender, exactly and case-sensitively,
 // so this must match the sender Rob saves in FluentSMTP character for character

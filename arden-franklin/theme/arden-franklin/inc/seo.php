@@ -85,6 +85,16 @@ add_action( 'init', function (): void {
 	add_post_type_support( 'page', 'excerpt' );
 } );
 
+// Search Console ownership: URL-prefix property https://theardennj.com/,
+// HTML-tag method (2026-12-09). Google re-checks it periodically, so removing it
+// un-verifies the property. The Arden only — never copy it to another property.
+// Printed even when an SEO plugin is active.
+add_action( 'wp_head', function (): void {
+	if ( is_front_page() ) {
+		echo '<meta name="google-site-verification" content="78I9GD5xd-T5xLUjpU7p2igGHgGfgMfUgjP5Hh2ltXU">' . "\n";
+	}
+}, 1 );
+
 add_filter( 'document_title_separator', fn() => '|' );
 
 add_filter( 'pre_get_document_title', function ( string $title ): string {
