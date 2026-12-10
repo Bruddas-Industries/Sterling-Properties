@@ -166,6 +166,12 @@ each site sends as its own address, so each uses its own connection.
   site silently falls back to the default connection. **A new property needs its own connection
   from Rob and its constant set to that sender.** Check which connection sent a message in
   FluentSMTP → Email Logs (per site), or `wp db query` on `wp_<blog>_fsmpt_email_logs`.
+  **A matching sender does not prove the connection works:** The Arden's (2026-12-09) matched but
+  its password was rejected (`535 5.7.8`), and after re-saving, its Encryption was TLS on port 465,
+  which hangs for 300 s and fails with "Could not connect to SMTP host". **Every connection must be
+  `outbound.mailhop.org`, port 465, Encryption SSL.** Before calling a new property's mail done,
+  send one test lead addressed only to us (`<prefix>_submit_lead()` by `wp eval`) and check it
+  arrives; a login check must use the connection's own encryption setting, not assume SSL.
 - **Deliverability.** `spgnj.com`'s SPF includes `outbound.mailhop.org`, Return-Path is on (so SPF
   aligns), and its DMARC policy is `p=reject`: a message that fails alignment is dropped, not
   junked. A property domain needs **no mail DNS**, because everything sends as `@spgnj.com`.
