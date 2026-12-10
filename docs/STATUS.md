@@ -48,7 +48,7 @@ Property #1 of 10. **Live at `https://rivergatenj.com`** since the 2026-10-01 do
   as native block patterns + dynamic blocks
 
 Bellclair (below) is property #2. Riverbend (below that) is property #3, live at riverbendatflorhampark.com since 2026-11-30.
-The Arden (below that) is property #4: its coming-soon splash is live at theardennj.com since 2026-12-09, with Search Console verified; its inquiry emails fail until Rob fixes its mail connection's password. The other
+The Arden (below that) is property #4: its coming-soon splash is live at theardennj.com since 2026-12-09, with Search Console verified and its inquiry emails delivering through its own mail connection (fixed the same evening). The other
 six have not been started. Everything in
 `OPERATIONS.md` and the conventions in `CLAUDE.md` is written to be inherited by those forks.
 
@@ -618,7 +618,7 @@ then the official website closer to the end of December.** She describes a splas
 page of a website with general information and more of a COMING SOON vibe. 'Inquire here for
 more information' etc.", and points to Blue Hill's (`bluehillnj.com`) as the example.
 
-**Stage: splash live at `https://theardennj.com` since the 2026-12-09 domain cutover (see "Domain cutover — theardennj.com" below).** Indexed; Search Console verified by HTML tag (theme 1.0.1, 2026-12-09); **inquiry emails are failing**: The Arden's own FluentSMTP connection is rejected by the relay (see "Mail outage" below); leads are still saved. The client approved
+**Stage: splash live at `https://theardennj.com` since the 2026-12-09 domain cutover (see "Domain cutover — theardennj.com" below).** Indexed; Search Console verified by HTML tag (theme 1.0.1, 2026-12-09); mail sends through The Arden's own FluentSMTP connection, proved end to end 2026-12-09 after the evening's "Mail outage" (below). The client approved
 the round-4 design, and John decided the splash launches on the multisite as a one-page Arden site
 (it does not stay static). The domain went live before Rob's SMTP connection, as planned. The full
 site follows later, built from the other properties' templates. See **"The WordPress splash"** below.
@@ -770,18 +770,22 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
 - **`ARDEN_MAIL_FROM` is `thearden@spgnj.com`,** lower case, and Rob saved The Arden's FluentSMTP
   connection ("The Arden Website Lead", checked 2026-12-09) with exactly that sender, so no change
   was needed (unlike the other three, which he capitalised). If he ever re-saves it with capitals,
-  change the constant to match. **No successful test inquiry yet:** once Rob has fixed the
-  password, send one with the team email and the thank-you both addressed to John only (call
-  `arden_submit_lead()` by `wp eval` with John's address as recipient and visitor), then delete
-  that test lead.
-- **Mail outage (found 2026-12-09, open).** The relay (`outbound.mailhop.org`) rejects The Arden's
+  change the constant to match. **Test inquiry passed (2026-12-09 22:05 ET):** `arden_submit_lead()`
+  run by `wp eval` with John's address as both recipient and visitor (network BCC suppressed); the
+  team email and the HTML thank-you both reached his inbox within seconds, not in Junk, from
+  "The Arden Website Lead"; the test lead was then deleted. Nothing went to Sterling's inbox.
+- **Mail outage (2026-12-09, fixed the same evening).** The relay (`outbound.mailhop.org`) rejects The Arden's
   connection: `535 5.7.8 Authentication rejected`. All four connections use the same username;
   a login-only check (no mail sent) passed for Bellclair, Rivergate and Riverbend and failed for The
-  Arden, whose saved password is a different length, so Rob's entry looks mistyped. Rob asked to
-  re-enter it (John, 2026-12-09); it was not copied from another connection, because only Rob knows
-  whether The Arden was meant to have its own relay login. Until then every submission is saved
-  under Leads but emailed to nobody, and the visitor sees the form's error message. The first real
-  inquiry, **lead 8 (Nina, 2026-12-09 16:32)**, failed this way: no team email, BCC or thank-you.
+  Arden, whose saved password was a different length: Rob's entry was mistyped. Rob re-entered it
+  (it was not copied from another connection, because only he knew whether The Arden was meant to
+  have its own relay login; it turned out to be the same one). His re-save also changed the
+  connection's **Encryption to TLS on port 465**, which hangs: 465 needs SSL from the first byte, so
+  PHPMailer waited for a greeting the relay never sent and failed after 300 s with "Could not
+  connect to SMTP host" (two test sends). John set it back to **SSL**; the connection then logged
+  in in 0.7 s and the test inquiry passed. While it was broken every submission was saved under
+  Leads but emailed to nobody, and the visitor saw the form's error message. The one real inquiry
+  in that window, **lead 8 (Nina, 2026-12-09 16:32)**, was never emailed: forward it by hand.
 - **SEO:** the preview's approved title, description and share copy, and JSON-LD with the address,
   email and Nina's amenity/unit lists. No phone, hours or geo (none confirmed). Search Console:
   URL-prefix property `https://theardennj.com/`, HTML-tag method, verified 2026-12-09 (theme 1.0.1,
@@ -838,12 +842,12 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
     a manual `deploy-arden.yml` run went green with strict TLS. `site-qa.py`: 6,103 / 5,921 / 4,934 px
     at 390 / 900 / 1440, identical to staging. Added to `scripts/maintenance/sites.txt`.
   - **Afterwards, the same day:** Rob's FluentSMTP connection was already in place, with the
-    sender matching `ARDEN_MAIL_FROM` exactly, but with a password the relay rejects (see "Mail
-  outage" above). Search Console property created and verified through
+    sender matching `ARDEN_MAIL_FROM` exactly, but with a mistyped password (see "Mail outage"
+  above; fixed that evening). Search Console property created and verified through
     John's Chrome session, the tag shipped as theme 1.0.1 (#76), and the sitemap submitted (it showed
     "Couldn't fetch" at first, the usual state right after a submission; it serves 200 to
-    Googlebot). No Maps key to update (the splash has no map). Still not done: a successful test
-    inquiry, when John wants it.
+    Googlebot). No Maps key to update (the splash has no map). The test inquiry
+    passed that evening, after the "Mail outage" fix.
 - **Cutover runbook as planned (go-live.md §5–6), kept for reference:**
   1. When Rob is done: set `ARDEN_MAIL_FROM` to his exact sender, bump `ARDEN_VERSION`, deploy,
      and send one real test inquiry (team email + thank-you).
@@ -876,14 +880,14 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
   No distances are given; now that the address is known they can be measured with OSRM if
   Sterling wants them.
 - **Form fields.** Name, email, phone, ideal move-in timing and questions. Nina (round 3) wants
-  all submissions collected plus an auto-responder; delivery waits on Rob fixing the password on
-  the `thearden@spgnj.com` connection.
+  all submissions collected plus an auto-responder; delivery to `thearden@spgnj.com` works
+  (tested 2026-12-09).
 
 **Waiting on Nina:** sign-off on the amended SOW; the leasing phone; whether a leasing office or sales centre will be open before launch; the leasing or
 opening timeline; any renderings, floor plans or site photography; and web licences for Ansam and
 Mont.
 
-**Next:** Rob fixes The Arden's SMTP password, then a test inquiry to John only and a follow-up on Nina's lead 8; then the full site, due end of December. **A copy change now goes in two places,** the preview and the
+**Next:** forward Nina's un-emailed lead 8 (2026-12-09) by hand; then the full site, due end of December. **A copy change now goes in two places,** the preview and the
 theme's patterns or block defaults, and once the page exists on Cloudways in a third (patterns
 are copy-on-insert).
 
