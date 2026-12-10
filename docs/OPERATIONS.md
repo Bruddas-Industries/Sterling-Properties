@@ -166,6 +166,10 @@ each site sends as its own address, so each uses its own connection.
   site silently falls back to the default connection. **A new property needs its own connection
   from Rob and its constant set to that sender.** Check which connection sent a message in
   FluentSMTP → Email Logs (per site), or `wp db query` on `wp_<blog>_fsmpt_email_logs`.
+  **A matching sender does not prove the connection works:** The Arden's (2026-12-09) matched but
+  its password was rejected (`535 5.7.8`). Before calling a new property's mail done, check
+  that its first lead shows "sent" (Leads → Delivery, or the `_ar_lead_delivery`-style meta), or
+  log in to the relay with that connection without sending.
 - **Deliverability.** `spgnj.com`'s SPF includes `outbound.mailhop.org`, Return-Path is on (so SPF
   aligns), and its DMARC policy is `p=reject`: a message that fails alignment is dropped, not
   junked. A property domain needs **no mail DNS**, because everything sends as `@spgnj.com`.
