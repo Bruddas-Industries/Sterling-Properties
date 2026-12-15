@@ -45,7 +45,7 @@ Sterling Properties/
 | Bellclair at Montclair | `bellclair-montclair` | Live — bellclair.com |
 | Riverbend at Florham Park | `riverbend-florhampark` | Live — riverbendatflorhampark.com |
 | The Arden | `arden-franklin` | Live — theardennj.com (coming-soon splash); full site due end of December |
-| Lafayette Court | `lafayette-morristown` | Static preview built; domain lafayettecourtnj.com |
+| Lafayette Court | `lafayette-morristown` | Static preview — lafayette-morristown-preview.vercel.app; domain lafayettecourtnj.com |
 
 ## Quick Links
 
