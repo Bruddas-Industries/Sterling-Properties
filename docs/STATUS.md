@@ -995,8 +995,10 @@ Short Hills 16, Newark Airport 31.
 - **No brand guide or font licences.** Are Gilda Display and Montserrat acceptable, or is there a
   brand typeface?
 
-**Not yet done:** adding `lafayette-morristown-preview.vercel.app` to the Maps key's referrers
-(the OSM fallback covers it until then); the WordPress fork.
+**Maps:** `lafayette-morristown-preview.vercel.app` is on the Maps key's referrers (2026-12-14);
+the live preview shows the styled Google map, checked the same day.
+
+**Not yet done:** the WordPress fork.
 
 **Next:** send Nina the preview link and take the confirm list to the meeting with her.
 
