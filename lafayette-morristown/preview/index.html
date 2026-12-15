@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lafayette Court — Apartments in Downtown Morristown, NJ</title>
+  <meta name="description" content="One- and two-bedroom apartments on Hill Street in downtown Morristown, New Jersey, a short walk from Morristown station — a Sterling Properties community.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="../theme/lafayette-morristown/assets/images/logos/lafayette-favicon.png">
+  <!-- No brand typefaces were supplied. Gilda Display (headings, after the
+       floor-plan sheets) and Montserrat (labels and body, after the logo's
+       MORRISTOWN line) — see the BRAND WEBFONTS note at the end of global.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Montserrat:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../theme/lafayette-morristown/assets/css/global.css">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body class="has-video-hero">
+
+<header class="site-header" id="site-header" role="banner">
+  <nav class="nav-inner" aria-label="Primary navigation">
+    <a href="index.html" class="nav-logo" aria-label="Lafayette Court — Home">
+      <img class="logo--on-light" src="../theme/lafayette-morristown/assets/images/logos/lafayette-logo-ink.svg" alt="Lafayette Court" width="130" height="40">
+      <img class="logo--on-dark" src="../theme/lafayette-morristown/assets/images/logos/lafayette-logo-ivory.svg" alt="Lafayette Court" width="130" height="40">
+    </a>
+    <div class="nav-actions">
+      <a href="availability.html" class="btn btn--nav">See Availability</a>
+      <button class="nav-toggle" id="nav-toggle" aria-controls="nav-overlay" aria-expanded="false" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div id="nav-overlay" class="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <nav class="nav-overlay__links" aria-label="Primary navigation">
+    <a href="availability.html">Availability</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#residences">Residences</a>
+    <a href="#floor-plans">Floor Plans</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="#neighborhood">Neighborhood</a>
+    <a href="residents.html">Residents</a>
+  </nav>
+  <div class="nav-overlay__divider"></div>
+  <div class="nav-overlay__ctas">
+    <a href="availability.html" class="btn btn--primary nav-overlay__cta">See Availability</a>
+    <a href="#contact" class="btn btn--ghost nav-overlay__cta">Schedule a Tour</a>
+    <a href="https://sterlingproperties.appfolio.com/listings?filters%5Bcities%5D%5B%5D=Morristown" class="btn btn--ghost nav-overlay__cta" target="_blank" rel="noopener noreferrer">Apply Now</a>
+  </div>
+</div>
+
+
+<!-- HERO — Hill Street frontage, from the autumn exterior shoot
+     (SharePoint Photos/Exterior, "Exterior with Landscaping"). -->
+<section class="hero hero--video" aria-label="Welcome to Lafayette Court">
+  <div class="hero__bg">
+    <img src="../theme/lafayette-morristown/assets/images/exterior/hero.jpg" alt="Lafayette Court's brick and clapboard building on Hill Street, behind autumn flower beds and its monument sign" loading="eager" fetchpriority="high">
+  </div>
+  <div class="hero__content">
+    <span class="eyebrow hero__eyebrow">70–74 Hill Street · Morristown, New Jersey</span>
+    <h1 class="hero__headline">An Address in the Heart of Morristown</h1>
+    <p class="hero__subheadline">One- and two-bedroom apartments with private balconies and a washer and dryer in every home, a nine-minute walk from Morristown's NJ&nbsp;Transit station.</p>
+    <div style="display: flex; gap: var(--space-4); flex-wrap: wrap;">
+      <a href="#contact" class="btn btn--primary btn--pulse">Schedule a Tour</a>
+      <a href="#floor-plans" class="btn btn--ghost">View Floor Plans</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- INTRO — facts from Nina's brief (small property), the Sterling portfolio
+     page and the AppFolio listings (elevator, underground garage, EV charging,
+     in-unit washer/dryer, balconies, walk-in closets). -->
+<article class="feature" id="about">
+  <div class="feature__image" data-animate="fade">
+    <img src="../theme/lafayette-morristown/assets/images/exterior/main-entrance.jpg" alt="The main entrance at 70–74 Hill Street: white columns, a black glass door and the Lafayette Court sign" loading="lazy">
+  </div>
+  <div class="feature__body" data-animate>
+    <span class="eyebrow">Welcome to Lafayette Court</span>
+    <h2>A Small Building, Steps from Town</h2>
+    <div class="divider"></div>
+    <p>Lafayette Court is a small elevator building by Sterling Properties on Hill Street, a few blocks from Morristown station, South Street and the Green. Its one- and two-bedroom homes each have a private balcony, a walk-in closet and a full-size washer and dryer, with underground garage parking and EV charging downstairs.</p>
+    <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
+      <a href="#floor-plans" class="btn btn--secondary">View Floor Plans</a>
+    </div>
+  </div>
+</article>
+
+
+<!-- WALK BAND — walking times routed with OSRM (foot profile) on 2026-12-14
+     from 70 Hill Street (US Census geocode 40.793505, -74.470437).
+     Re-measure if a place changes. -->
+<section class="walk-band lattice-texture" id="walk" aria-label="Walking distances from Lafayette Court">
+  <div class="container">
+    <div class="walk-band__inner">
+      <div class="section-intro" data-animate>
+        <span class="eyebrow">Downtown Morristown</span>
+        <h2>Leave the Car in the Garage</h2>
+        <div class="divider"></div>
+        <p>The train to New York, the town's restaurants and its Revolutionary War landmarks are all a walk from the front door.</p>
+        <span class="walk-band__kicker">Walking times measured from 70 Hill Street</span>
+      </div>
+      <div class="walk-band__stats" data-animate>
+        <div class="walk-stat">
+          <span class="walk-stat__num">9<small>min</small></span>
+          <span class="walk-stat__label">to Morristown Station, NJ&nbsp;Transit's Morris &amp; Essex Line</span>
+        </div>
+        <div class="walk-stat">
+          <span class="walk-stat__num">8<small>min</small></span>
+          <span class="walk-stat__label">to Washington's Headquarters, Morristown National Historical Park</span>
+        </div>
+        <div class="walk-stat">
+          <span class="walk-stat__num">15<small>min</small></span>
+          <span class="walk-stat__label">to the Morristown Green</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- AMENITIES — sources: the Sterling portfolio page (elevator service,
+     underground parking garage) and the AppFolio listings (EV charging
+     stations; cats and small dogs allowed). The lobby, corridors and grounds
+     are described from the 2025–26 photography only. Items without a photo
+     keep the default lobby shot. -->
+<section id="amenities" class="section--alt" aria-label="Community amenities">
+  <div class="container">
+    <div class="section-intro" data-animate>
+      <span class="eyebrow">Building Amenities</span>
+      <h2>Everyday Comforts, Close to Home</h2>
+      <p>Select an amenity for a quick detail.</p>
+    </div>
+
+    <div class="amenities-split">
+      <div class="amenity-grid">
+      <div class="amenity" data-animate data-amenity-photo="../theme/lafayette-morristown/assets/images/interior/lobby.jpg" data-amenity-name="Entry Lobby">
+        <button class="amenity__head" type="button" aria-expanded="false">
+          <svg class="amenity__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5.5L12 3l8 2.5V21"/><path d="M9 21v-8h6v8M12 13v8"/><path d="M2.5 21h19"/></svg>
+          <span class="amenity__name">Entry Lobby</span>
+          <span class="amenity__plus" aria-hidden="true"></span>
+        </button>
+        <div class="amenity__panel" role="region">
+          <p class="amenity__detail">A bright, high-ceilinged lobby with seating, original art and black-framed glass doors etched with the LC monogram.</p>
+        </div>
+      </div>
+      <div class="amenity" data-animate data-amenity-photo="" data-amenity-name="Elevator Service">
+        <button class="amenity__head" type="button" aria-expanded="false">
+          <svg class="amenity__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="1"/><path d="M12 3v18"/><path d="M7 10.5 8.5 9l1.5 1.5M14 13.5l1.5 1.5 1.5-1.5"/></svg>
+          <span class="amenity__name">Elevator Service</span>
+          <span class="amenity__plus" aria-hidden="true"></span>
+        </button>
+        <div class="amenity__panel" role="region">
+          <p class="amenity__detail">Elevator service in the building, for easy move-ins and grocery runs.</p>
+        </div>
+      </div>
+      <div class="amenity" data-animate data-amenity-photo="../theme/lafayette-morristown/assets/images/exterior/garage-doors.jpg" data-amenity-name="Underground Parking">
+        <button class="amenity__head" type="button" aria-expanded="false">
+          <svg class="amenity__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9.5L12 4l9 5.5V21"/><path d="M7 21v-8.5h10V21M7 15.5h10M7 18.5h10"/></svg>
+          <span class="amenity__name">Underground Parking</span>
+          <span class="amenity__plus" aria-hidden="true"></span>
+        </button>
+        <div class="amenity__panel" role="region">
+          <p class="amenity__detail">Garage parking beneath the building, out of the weather.</p>
+        </div>
+      </div>
+      <div class="amenity" data-animate data-amenity-photo="../theme/lafayette-morristown/assets/images/amenities/ev-charging.jpg" data-amenity-name="EV Charging">
+        <button class="amenity__head" type="button" aria-expanded="false">
+          <svg class="amenity__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M9.6 7.5 7.6 11.5h3l-2 4"/><path d="M14 9h2.5a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 0 3 0V7.5L19 5.5"/></svg>
+          <span class="amenity__name">EV Charging</span>
+          <span class="amenity__plus" aria-hidden="true"></span>
+        </button>
+        <div class="amenity__panel" role="region">
+          <p class="amenity__detail">Electric-vehicle charging stations on site, so you can charge at home.</p>
+        </div>
+      </div>
+      <div class="amenity" data-animate data-amenity-photo="../theme/lafayette-morristown/assets/images/interior/hallway.jpg" data-amenity-name="Finished Corridors">
+        <button class="amenity__head" type="button" aria-expanded="false">
+          <svg class="amenity__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21 9 3M20 21 15 3"/><path d="M9 3h6M6.5 12h11M5 17h14"/></svg>
+          <span class="amenity__name">Finished Corridors</span>
+          <span class="amenity__plus" aria-hidden="true"></span>
+        </button>
+        <div class="amenity__panel" role="region">
+          <p class="amenity__detail">Carpeted halls in black and white, with paneled walls, black doors and brass sconces.</p>
+        </div>
+      </div>
+      <div class="amenity" data-animate data-amenity-photo="" data-amenity-name="Walk to the Train">
+        <button class="amenity__head" type="button" aria-expanded="false">
+          <svg class="amenity__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="14" rx="3"/><path d="M5 11h14M8.5 14.5h.01M15.5 14.5h.01M8 17.5 6 21M16 17.5l2 3.5"/></svg>
+          <span class="amenity__name">Walk to the Train</span>
+          <span class="amenity__plus" aria-hidden="true"></span>
+        </button>
+        <div class="amenity__panel" role="region">
+          <p class="amenity__detail">Morristown station, on NJ Transit's Morris &amp; Essex Line, is a nine-minute walk.</p>
+        </div>
+      </div>
+      <div class="amenity" data-animate data-amenity-photo="" data-amenity-name="Pet-Friendly">
+        <button class="amenity__head" type="button" aria-expanded="false">
+          <svg class="amenity__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="10" r="1.8"/><circle cx="9.5" cy="5.8" r="1.8"/><circle cx="14.5" cy="5.8" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M12 11.5c-2.6 0-5 3.6-5 6a2.4 2.4 0 0 0 3.4 2.2 3.8 3.8 0 0 1 3.2 0A2.4 2.4 0 0 0 17 17.5c0-2.4-2.4-6-5-6z"/></svg>
+          <span class="amenity__name">Pet-Friendly</span>
+          <span class="amenity__plus" aria-hidden="true"></span>
+        </button>
+        <div class="amenity__panel" role="region">
+          <p class="amenity__detail">Cats and small dogs are welcome. Ask the leasing team for the full pet policy.</p>
+        </div>
+      </div>
+      <div class="amenity" data-animate data-amenity-photo="../theme/lafayette-morristown/assets/images/exterior/landscaping-close.jpg" data-amenity-name="Landscaped Grounds">
+        <button class="amenity__head" type="button" aria-expanded="false">
+          <svg class="amenity__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c-4.5 0-7-3-7-7 4.5 0 7 2.5 7 7z"/><path d="M12 12c0-4 2.5-7 7-7 0 4-2.5 7-7 7z"/><path d="M5 21h19"/></svg>
+          <span class="amenity__name">Landscaped Grounds</span>
+          <span class="amenity__plus" aria-hidden="true"></span>
+        </button>
+        <div class="amenity__panel" role="region">
+          <p class="amenity__detail">Lawns and seasonal flower beds along Hill Street.</p>
+        </div>
+      </div>
+      </div>
+
+      <div class="amenities-photo">
+        <img src="../theme/lafayette-morristown/assets/images/interior/lobby.jpg" alt="" loading="lazy">
+        <div class="amenities-photo__overlay">
+          <span class="amenities-photo__caption">Entry Lobby</span>
+          <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;">
+            <a href="gallery.html" class="btn btn--primary">View Gallery</a>
+            <a href="#floor-plans" class="btn btn--ghost">View Floor Plans</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- RESIDENCE FEATURES — the floor-plan sheets (balcony, W.I.C., laundry,
+     baths) and the AppFolio listings (in-unit washer/dryer, stainless steel
+     appliances, 9' ceilings). Quartz is from the renovated Units 2 and 7.
+     Flooring is deliberately not described; see STATUS. -->
+<section id="residences" aria-label="Residence features">
+  <div class="container">
+    <div class="residences-split">
+      <div class="residences-split__text">
+        <div class="section-intro" data-animate>
+          <span class="eyebrow">Residence Features</span>
+          <h2>Light-Filled Homes, Thoughtfully Renewed</h2>
+          <p>Open living and dining rooms, a private balcony, a walk-in closet and a full-size washer and dryer in every home.</p>
+        </div>
+        <ul class="residence-grid">
+          <li data-animate><span class="residence-grid__check"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Full-Size Washer &amp; Dryer</li>
+          <li data-animate><span class="residence-grid__check"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Private Balcony</li>
+          <li data-animate><span class="residence-grid__check"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Walk-In Closets</li>
+          <li data-animate><span class="residence-grid__check"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span> 9-Foot Ceilings</li>
+          <li data-animate><span class="residence-grid__check"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Stainless Steel Appliances</li>
+          <li data-animate><span class="residence-grid__check"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Quartz Countertops (renovated homes)</li>
+          <li data-animate><span class="residence-grid__check"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Two Full Baths (two-bedroom homes)</li>
+          <li data-animate><span class="residence-grid__check"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Elevator Access</li>
+        </ul>
+      </div>
+      <div class="residences-split__photo" data-animate="right">
+        <img src="../theme/lafayette-morristown/assets/images/residences/lafayette-living-staged.jpg" alt="Renovated Lafayette two-bedroom living and dining room, virtually staged" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FLOOR PLANS -->
+<section id="floor-plans" class="section--alt" aria-label="Floor plans">
+  <div class="container">
+    <div class="section-intro" data-animate>
+      <span class="eyebrow">Floor Plans</span>
+      <h2>Find Your Layout</h2>
+      <p>Three layouts — a 725-square-foot one-bedroom and two 1,100-square-foot two-bedrooms — each with a balcony, a walk-in closet and in-home laundry. Select a residence to view its plan.</p>
+    </div>
+
+    <div class="fp-selector">
+      <div class="fp-list" id="fp-list" role="tablist" aria-label="Choose a floor plan">
+        <!-- Ordered smallest → largest. Details live in PLANS in site.js. -->
+        <button class="fp-option" type="button" role="tab" data-plan="morris"></button>
+        <button class="fp-option" type="button" role="tab" data-plan="lafayette"></button>
+        <button class="fp-option" type="button" role="tab" data-plan="washington"></button>
+      </div>
+      <div class="fp-detail" id="fp-detail" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- GALLERY TEASER -->
+<article class="feature feature--reverse">
+  <div class="feature__image" data-animate="fade">
+    <img src="../theme/lafayette-morristown/assets/images/residences/morris-kitchen.jpg" alt="Renovated Morris kitchen with white upper cabinets, dark lowers, white quartz and stainless steel appliances" loading="lazy">
+  </div>
+  <div class="feature__body" data-animate>
+    <span class="eyebrow">Gallery</span>
+    <h2>See Lafayette Court for Yourself</h2>
+    <div class="divider"></div>
+    <p>The renovated residences, the lobby and corridors, and the building on Hill Street.</p>
+    <a href="gallery.html" class="btn btn--primary" style="align-self: flex-start;">View Full Gallery</a>
+  </div>
+</article>
+
+
+<!-- NEIGHBORHOOD — times are OSRM routing figures measured 2026-12-14 from
+     70 Hill Street (US Census geocode 40.793505, -74.470437): walking under
+     25 minutes, driving (free-flow, no traffic) beyond that. Places were
+     geocoded with OpenStreetMap. Re-measure if a place is added. -->
+<section id="neighborhood" class="section--alt" aria-label="Neighborhood">
+  <div class="container">
+    <div class="section-intro" data-animate>
+      <span class="eyebrow">Morristown, New Jersey</span>
+      <h2>Explore the Neighborhood</h2>
+      <p>Lafayette Court is on Hill Street, a few blocks from Morristown station, South Street and the Green. Filter the map by category. Times are measured from Lafayette Court; drive times assume no traffic.</p>
+    </div>
+
+    <div class="location-photo" data-animate="fade">
+      <img src="../theme/lafayette-morristown/assets/images/exterior/monument-sign.jpg" alt="The Lafayette Court monument sign on Hill Street, set in autumn mums" loading="lazy">
+      <span class="location-photo__caption">Lafayette Court on Hill Street</span>
+    </div>
+
+    <div class="loc-stats" data-animate>
+      <div class="loc-stat">
+        <span class="loc-stat__num">9 min</span>
+        <span class="loc-stat__label">walk to Morristown's NJ&nbsp;Transit station</span>
+      </div>
+      <div class="loc-stat">
+        <span class="loc-stat__num">12 min</span>
+        <span class="loc-stat__label">walk to South Street's restaurants and shops</span>
+      </div>
+      <div class="loc-stat">
+        <span class="loc-stat__num">31 min</span>
+        <span class="loc-stat__label">drive to Newark Liberty International Airport</span>
+      </div>
+    </div>
+
+    <div class="neighborhood-explorer" id="neighborhood-explorer" data-active-tab="all">
+      <div class="explorer__list-panel">
+        <div class="explorer__tabs" role="tablist" aria-label="Neighborhood categories">
+          <button class="tab-btn is-active" role="tab" aria-selected="true"  data-tab="all"       aria-controls="explorer-list">All</button>
+          <button class="tab-btn"           role="tab" aria-selected="false" data-tab="transit"   aria-controls="explorer-list"><span class="tab-dot tab-dot--transit"></span>Transit</button>
+          <button class="tab-btn"           role="tab" aria-selected="false" data-tab="dining"    aria-controls="explorer-list"><span class="tab-dot tab-dot--dining"></span>Dining</button>
+          <button class="tab-btn"           role="tab" aria-selected="false" data-tab="shopping"  aria-controls="explorer-list"><span class="tab-dot tab-dot--shopping"></span>Shopping</button>
+          <button class="tab-btn"           role="tab" aria-selected="false" data-tab="rec"       aria-controls="explorer-list"><span class="tab-dot tab-dot--rec"></span>Recreation</button>
+          <button class="tab-btn"           role="tab" aria-selected="false" data-tab="education" aria-controls="explorer-list"><span class="tab-dot tab-dot--education"></span>Education</button>
+        </div>
+
+        <div class="explorer__list" id="explorer-list" role="tabpanel">
+        <div class="poi-category-list" data-category="transit">
+          <div class="poi-cat-heading"><span class="poi-cat-dot" style="background:#7A5C46"></span>Transit &amp; Commuting</div>
+          <div class="explorer-poi-item" data-poi="Morristown Station" data-lat="40.79718" data-lng="-74.47436"><span class="poi-num-badge" style="background:#7A5C46">1</span><span><span class="explorer-poi-name">Morristown Station</span><span class="explorer-poi-detail">NJ Transit Morris &amp; Essex Line</span><span class="explorer-poi-drive">9 min walk</span></span></div>
+          <div class="explorer-poi-item" data-poi="Convent Station" data-lat="40.77947" data-lng="-74.44433"><span class="poi-num-badge" style="background:#7A5C46">2</span><span><span class="explorer-poi-name">Convent Station</span><span class="explorer-poi-detail">NJ Transit Morris &amp; Essex Line</span><span class="explorer-poi-drive">7 min drive</span></span></div>
+          <div class="explorer-poi-item" data-poi="Morris Plains Station" data-lat="40.82860" data-lng="-74.47835"><span class="poi-num-badge" style="background:#7A5C46">3</span><span><span class="explorer-poi-name">Morris Plains Station</span><span class="explorer-poi-detail">NJ Transit Morris &amp; Essex Line</span><span class="explorer-poi-drive">7 min drive</span></span></div>
+          <div class="explorer-poi-item" data-poi="Newark Liberty International Airport" data-lat="40.68906" data-lng="-74.17725"><span class="poi-num-badge" style="background:#7A5C46">4</span><span><span class="explorer-poi-name">Newark Liberty International Airport</span><span class="explorer-poi-detail">EWR</span><span class="explorer-poi-drive">31 min drive</span></span></div>
+        </div>
+        <div class="poi-category-list" data-category="dining">
+          <div class="poi-cat-heading"><span class="poi-cat-dot" style="background:#151314"></span>Dining &amp; Entertainment</div>
+          <div class="explorer-poi-item" data-poi="South Street" data-lat="40.79331" data-lng="-74.47748"><span class="poi-num-badge" style="background:#151314">1</span><span><span class="explorer-poi-name">South Street</span><span class="explorer-poi-detail">Downtown restaurants, cafés and shops</span><span class="explorer-poi-drive">12 min walk</span></span></div>
+          <div class="explorer-poi-item" data-poi="Mayo Performing Arts Center" data-lat="40.79434" data-lng="-74.47794"><span class="poi-num-badge" style="background:#151314">2</span><span><span class="explorer-poi-name">Mayo Performing Arts Center</span><span class="explorer-poi-detail">Concerts and touring shows</span><span class="explorer-poi-drive">14 min walk</span></span></div>
+          <div class="explorer-poi-item" data-poi="Morristown Green" data-lat="40.79735" data-lng="-74.48091"><span class="poi-num-badge" style="background:#151314">3</span><span><span class="explorer-poi-name">Morristown Green</span><span class="explorer-poi-detail">Historic green at the heart of downtown</span><span class="explorer-poi-drive">15 min walk</span></span></div>
+          <div class="explorer-poi-item" data-poi="Morris Museum" data-lat="40.79610" data-lng="-74.44863"><span class="poi-num-badge" style="background:#151314">4</span><span><span class="explorer-poi-name">Morris Museum</span><span class="explorer-poi-detail">Museum and the Bickford Theatre</span><span class="explorer-poi-drive">4 min drive</span></span></div>
+        </div>
+        <div class="poi-category-list" data-category="shopping">
+          <div class="poi-cat-heading"><span class="poi-cat-dot" style="background:#4E5B66"></span>Shopping &amp; Groceries</div>
+          <div class="explorer-poi-item" data-poi="Kings Food Markets" data-lat="40.79072" data-lng="-74.47495"><span class="poi-num-badge" style="background:#4E5B66">1</span><span><span class="explorer-poi-name">Kings Food Markets</span><span class="explorer-poi-detail">Groceries on South Street</span><span class="explorer-poi-drive">9 min walk</span></span></div>
+          <div class="explorer-poi-item" data-poi="Whole Foods Market" data-lat="40.79912" data-lng="-74.48893"><span class="poi-num-badge" style="background:#4E5B66">2</span><span><span class="explorer-poi-name">Whole Foods Market</span><span class="explorer-poi-detail">Groceries on Washington Street</span><span class="explorer-poi-drive">4 min drive</span></span></div>
+          <div class="explorer-poi-item" data-poi="Trader Joe's" data-lat="40.78950" data-lng="-74.39123"><span class="poi-num-badge" style="background:#4E5B66">3</span><span><span class="explorer-poi-name">Trader Joe's</span><span class="explorer-poi-detail">Columbia Turnpike, Florham Park</span><span class="explorer-poi-drive">9 min drive</span></span></div>
+          <div class="explorer-poi-item" data-poi="The Mall at Short Hills" data-lat="40.73988" data-lng="-74.36355"><span class="poi-num-badge" style="background:#4E5B66">4</span><span><span class="explorer-poi-name">The Mall at Short Hills</span><span class="explorer-poi-detail">Upscale shopping mall</span><span class="explorer-poi-drive">16 min drive</span></span></div>
+        </div>
+        <div class="poi-category-list" data-category="rec">
+          <div class="poi-cat-heading"><span class="poi-cat-dot" style="background:#5F6B4E"></span>Recreation &amp; History</div>
+          <div class="explorer-poi-item" data-poi="Washington's Headquarters" data-lat="40.79634" data-lng="-74.46675"><span class="poi-num-badge" style="background:#5F6B4E">1</span><span><span class="explorer-poi-name">Washington's Headquarters</span><span class="explorer-poi-detail">Ford Mansion, Morristown National Historical Park</span><span class="explorer-poi-drive">8 min walk</span></span></div>
+          <div class="explorer-poi-item" data-poi="Burnham Park" data-lat="40.79870" data-lng="-74.49796"><span class="poi-num-badge" style="background:#5F6B4E">2</span><span><span class="explorer-poi-name">Burnham Park</span><span class="explorer-poi-detail">Town park with a pond and trails</span><span class="explorer-poi-drive">5 min drive</span></span></div>
+          <div class="explorer-poi-item" data-poi="Fort Nonsense" data-lat="40.79360" data-lng="-74.48806"><span class="poi-num-badge" style="background:#5F6B4E">3</span><span><span class="explorer-poi-name">Fort Nonsense</span><span class="explorer-poi-detail">Hilltop overlook, Morristown National Historical Park</span><span class="explorer-poi-drive">6 min drive</span></span></div>
+          <div class="explorer-poi-item" data-poi="Speedwell Lake" data-lat="40.81414" data-lng="-74.48616"><span class="poi-num-badge" style="background:#5F6B4E">4</span><span><span class="explorer-poi-name">Speedwell Lake</span><span class="explorer-poi-detail">Lake and waterside paths</span><span class="explorer-poi-drive">6 min drive</span></span></div>
+          <div class="explorer-poi-item" data-poi="Frelinghuysen Arboretum" data-lat="40.80230" data-lng="-74.45331"><span class="poi-num-badge" style="background:#5F6B4E">5</span><span><span class="explorer-poi-name">Frelinghuysen Arboretum</span><span class="explorer-poi-detail">Gardens and woodland trails</span><span class="explorer-poi-drive">6 min drive</span></span></div>
+          <div class="explorer-poi-item" data-poi="Fosterfields Living Historical Farm" data-lat="40.80085" data-lng="-74.50689"><span class="poi-num-badge" style="background:#5F6B4E">6</span><span><span class="explorer-poi-name">Fosterfields Living Historical Farm</span><span class="explorer-poi-detail">County park and working farm</span><span class="explorer-poi-drive">8 min drive</span></span></div>
+        </div>
+        <div class="poi-category-list" data-category="education">
+          <div class="poi-cat-heading"><span class="poi-cat-dot" style="background:#D8C5B4"></span>Education &amp; Healthcare</div>
+          <div class="explorer-poi-item" data-poi="Morristown Medical Center" data-lat="40.78957" data-lng="-74.46568"><span class="poi-num-badge" style="background:#D8C5B4;color:#151314">1</span><span><span class="explorer-poi-name">Morristown Medical Center</span><span class="explorer-poi-detail">Full-service hospital</span><span class="explorer-poi-drive">10 min walk</span></span></div>
+          <div class="explorer-poi-item" data-poi="Morristown &amp; Morris Township Library" data-lat="40.79372" data-lng="-74.47876"><span class="poi-num-badge" style="background:#D8C5B4;color:#151314">2</span><span><span class="explorer-poi-name">Morristown &amp; Morris Township Library</span><span class="explorer-poi-detail">Miller Road</span><span class="explorer-poi-drive">14 min walk</span></span></div>
+          <div class="explorer-poi-item" data-poi="Morristown High School" data-lat="40.80056" data-lng="-74.48707"><span class="poi-num-badge" style="background:#D8C5B4;color:#151314">3</span><span><span class="explorer-poi-name">Morristown High School</span><span class="explorer-poi-detail">Morris School District</span><span class="explorer-poi-drive">4 min drive</span></span></div>
+          <div class="explorer-poi-item" data-poi="Saint Elizabeth University" data-lat="40.78072" data-lng="-74.43744"><span class="poi-num-badge" style="background:#D8C5B4;color:#151314">4</span><span><span class="explorer-poi-name">Saint Elizabeth University</span><span class="explorer-poi-detail">Convent Station campus</span><span class="explorer-poi-drive">8 min drive</span></span></div>
+          <div class="explorer-poi-item" data-poi="Drew University" data-lat="40.76054" data-lng="-74.42816"><span class="poi-num-badge" style="background:#D8C5B4;color:#151314">5</span><span><span class="explorer-poi-name">Drew University</span><span class="explorer-poi-detail">Private university, Madison</span><span class="explorer-poi-drive">10 min drive</span></span></div>
+        </div>
+        </div>
+
+        <div class="explorer-actions">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=70+Hill+St%2C+Morristown%2C+NJ+07960" id="explorer-directions" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Get Directions</a>
+          <a href="#contact" class="btn btn--secondary">Contact Leasing</a>
+        </div>
+      </div>
+
+      <div class="explorer__map-panel">
+        <div id="poi-map" class="explorer-map"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CLOSING CTA — the crown seal (LC_Crown-Mark_Tan) above the eyebrow. -->
+<section class="cta-section lattice-texture">
+  <div class="container">
+    <img class="cta-section__seal" src="../theme/lafayette-morristown/assets/images/logos/lafayette-seal-tan.svg" alt="" width="88" height="88">
+    <span class="eyebrow">Ready to Move In?</span>
+    <div class="divider"></div>
+    <h2>Make Lafayette Court Home</h2>
+    <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+      <a href="#contact" class="btn btn--primary btn--pulse">Schedule a Tour</a>
+      <a href="tel:9733760071" class="btn btn--ghost">Call 973.376.0071</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- MORE COMMUNITIES — placeholders until Nina chooses (STATUS → Copy to
+     confirm): the two other Sterling sites we have built, plus Columbia
+     Court, whose leasing email Lafayette Court currently shares. -->
+<section aria-label="More Sterling communities">
+  <div class="container">
+    <div class="section-intro" data-animate>
+      <span class="eyebrow">Sterling Properties</span>
+      <h2>More Communities You May Like</h2>
+    </div>
+    <div class="communities-teaser">
+      <a class="community-teaser" data-animate href="https://riverbendatflorhampark.com" target="_blank" rel="noopener noreferrer">
+        <p class="community-teaser__name">Riverbend</p>
+        <p class="community-teaser__loc">Florham Park, NJ</p>
+      </a>
+      <a class="community-teaser" data-animate href="https://bellclair.com" target="_blank" rel="noopener noreferrer">
+        <p class="community-teaser__name">Bellclair</p>
+        <p class="community-teaser__loc">Montclair, NJ</p>
+      </a>
+      <a class="community-teaser" data-animate href="https://sterlingpropertiesnj.com/sterling-portfolio/columbia-court-at-springfield/" target="_blank" rel="noopener noreferrer">
+        <p class="community-teaser__name">Columbia Court</p>
+        <p class="community-teaser__loc">Springfield, NJ</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- STERLING PORTFOLIO BANNER -->
+<section class="sterling-banner">
+  <div class="container">
+    <div class="sterling-banner__left">
+      <img class="sterling-banner__logo" src="../theme/lafayette-morristown/assets/images/logos/sterling-logo-white.png" alt="Sterling Properties">
+      <p class="sterling-banner__text">Lafayette Court is one of several distinctive communities by Sterling Properties across New Jersey.</p>
+    </div>
+    <a href="https://sterlingpropertiesnj.com" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">View the Sterling Portfolio</a>
+  </div>
+</section>
+
+
+<!-- CONTACT — phone, email and address from Nina's brief (2026-12-14). The
+     email is unconfirmed (Nina asked Rob whether Lafayette Court has its own),
+     and office hours and the leasing office's location are not supplied yet
+     (STATUS → Copy to confirm). -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow">Get in Touch</span>
+        <h2>We'd Love to Show You Around</h2>
+        <div class="divider"></div>
+        <div style="margin-bottom: var(--space-6);">
+          <p class="contact-label">Residences</p>
+          <p>70–74 Hill Street<br>Morristown, NJ 07960</p>
+        </div>
+        <div style="margin-bottom: var(--space-6);">
+          <p class="contact-label">Phone</p>
+          <p><a href="tel:9733760071">973.376.0071</a></p>
+        </div>
+        <div style="margin-bottom: var(--space-6);">
+          <p class="contact-label">Email</p>
+          <p><a href="mailto:columbiacourt@spgnj.com">columbiacourt@spgnj.com</a></p>
+        </div>
+        <div>
+          <p class="contact-label">Tours</p>
+          <p>Call or send us a message to arrange a visit.</p>
+        </div>
+      </div>
+
+      <form class="contact-form" action="#" method="post" aria-label="Contact form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" name="first_name" placeholder="Jane" autocomplete="given-name">
+          </div>
+          <div class="form-group">
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" name="last_name" placeholder="Smith" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="(973) 000-0000" autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label for="unit-type">Interested In</label>
+          <select id="unit-type" name="unit_type">
+            <option value="">Select a floor plan...</option>
+            <option value="1br-morris">One Bedroom — The Morris (725 sq ft)</option>
+            <option value="2br-lafayette">Two Bedroom — The Lafayette (1,100 sq ft)</option>
+            <option value="2br-washington">Two Bedroom — The Washington (1,100 sq ft)</option>
+            <option value="unsure">Not Sure Yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="move-date">Desired Move-In</label>
+          <input type="text" id="move-date" name="move_date" placeholder="e.g. February 2027">
+        </div>
+        <div class="form-group">
+          <label for="message">Message (optional)</label>
+          <textarea id="message" name="message" placeholder="Any questions or requests for the leasing team..."></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary" style="align-self: flex-start;">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <a href="index.html" class="footer-logo" aria-label="Lafayette Court — Home">
+      <img src="../theme/lafayette-morristown/assets/images/logos/lafayette-logo-primary-ivory.svg" alt="Lafayette Court, Morristown" width="247" height="96">
+    </a>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="availability.html">Availability</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#residences">Residences</a>
+      <a href="#floor-plans">Floor Plans</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="#neighborhood">Neighborhood</a>
+      <a href="#contact">Contact</a>
+      <a href="residents.html">Residents</a>
+      <a href="https://sterlingproperties.appfolio.com/connect" target="_blank" rel="noopener noreferrer">Pay Rent</a>
+      <a href="https://sterlingproperties.appfolio.com/listings?filters%5Bcities%5D%5B%5D=Morristown" target="_blank" rel="noopener noreferrer">Apply Now</a>
+    </nav>
+  </div>
+  <div class="footer-badges" aria-label="Fair housing and accessibility">
+    <img src="../theme/lafayette-morristown/assets/images/badges/equal-housing.svg" alt="Equal Housing Opportunity" width="26" height="25">
+    <img src="../theme/lafayette-morristown/assets/images/badges/accessible.svg" alt="Accessible community" width="22" height="25">
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-bottom__copy">&copy; 2026 Lafayette Court. A Sterling Properties Community. All rights reserved. Made with ❤️ by <a href="https://bruddasindustries.com" target="_blank" rel="noopener noreferrer">Brudda's Industries</a>.</p>
+    <a class="footer-bottom__brand" href="https://sterlingpropertiesnj.com" target="_blank" rel="noopener noreferrer" aria-label="A Sterling Properties community">
+      <img class="footer-sterling-logo" src="../theme/lafayette-morristown/assets/images/logos/sterling-logo-white.png" alt="Sterling Properties">
+    </a>
+    <div class="footer-bottom__links">
+      <a href="https://sterlingproperties.appfolio.com/connect" target="_blank" rel="noopener noreferrer">Resident Portal</a>
+      <a href="https://sterlingproperties.appfolio.com/listings?filters%5Bcities%5D%5B%5D=Morristown" target="_blank" rel="noopener noreferrer">Apply Online</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Matterport 3D tour lightbox (no Lafayette tours yet; kept for when they arrive) -->
+<div class="mp-modal" id="mp-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="3D tour">
+  <div class="mp-modal__backdrop" data-mp-close></div>
+  <div class="mp-modal__dialog">
+    <button class="mp-modal__close" type="button" data-mp-close aria-label="Close 3D tour">&times;</button>
+    <div class="mp-modal__title" id="mp-modal-title">3D Tour</div>
+    <div class="mp-modal__frame">
+      <iframe id="mp-modal-iframe" title="Matterport 3D walkthrough" allow="fullscreen; vr" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<div class="preview-badge" role="status" tabindex="0" aria-label="Design preview — static mockup for client review" title="Design Preview — static mockup for client review">
+  <span class="preview-badge__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l9 9-9 9-9-9z"/>
+    </svg>
+  </span>
+  <span class="preview-badge__text">Design Preview · Static mockup for client review</span>
+</div>
+
+<!-- Not deferred: it defines initMap, which the async Maps script calls back. -->
+<script src="site.js"></script>
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBC-Y1aEPHAfptChXYDDZy210906U5IKVE&amp;callback=initMap"></script>
+<!-- General inquiry pop-up (styles in theme global.css section 26) -->
+<script src="inquiry-popup.js" defer></script>
+</body>
+</html>

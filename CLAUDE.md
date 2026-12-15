@@ -52,6 +52,10 @@ Sterling Properties/
 │   ├── theme/arden-franklin/        ← Splash-only WordPress theme, forked from Riverbend 1.0.3 (2026-12-05)
 │   └── preview/                     ← One-page splash (index.html); the full site follows in December
 │
+├── lafayette-morristown/             ← Property #5 — Lafayette Court, Morristown; static preview (2026-12-14)
+│   ├── theme/lafayette-morristown/  ← Assets only so far (global.css forked from Riverbend's); no PHP yet
+│   └── preview/                     ← Client preview: homepage + Residents, Availability, Gallery
+│
 ├── sterling-properties/              ← Legacy base theme (no longer active)
 │
 └── [property-name]/                  ← Future properties follow same pattern
