@@ -276,7 +276,9 @@ Emails arrive with one of these subjects: `Backup OK` / `Backup FAILED at: <step
 `Updates applied (N)` / `No updates needed` / `Update check (dry run)` / `Updates SKIPPED — a
 site was already failing` / `Updates ROLLED BACK` / `Updates FAILED — manual attention`. The
 update email also warns when the newest nightly backup is more than 36 hours old, which is how a
-silently skipped schedule gets noticed. If the Graph email step itself breaks (an expired secret,
+silently skipped schedule gets noticed. `Backup FAILED at: reach the server over SSH` means the
+GitHub runner never got an answer on port 22, so nothing ran on the server; see STATUS (Open —
+infrastructure, 2026-12-13). If the Graph email step itself breaks (an expired secret,
 for example), GitHub still sends its own failure email to whoever last edited the workflow's cron
 line.
 

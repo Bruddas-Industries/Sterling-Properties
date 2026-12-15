@@ -1074,6 +1074,22 @@ six and confirm each lands on the right property.
 
 ## Open — infrastructure
 
+**Nightly backup failed twice: GitHub could not reach the server over SSH (2026-12-13, -15).**
+Both runs stopped in the `cloudways-ssh` action before `backup.sh` started: `ssh-keyscan` got no
+answer on port 22 within its 5-second default. The server was up (The Arden's deploy connected at
+03:27 and 03:39 UTC on 12-15, either side of the failure), and no secret, script or runner image
+had changed. Both failing runs were on AWS-hosted GitHub runners; every Azure-hosted run
+succeeded. AWS runners had connected fine eleven times up to 12-02, so something after 12-02
+seems to refuse some runner addresses. Likely candidates are Cloudways' brute-force protection
+or an SSH IP allowlist. Not confirmed yet.
+- A manual re-run on 12-15 succeeded: `Sterling Backups/daily/2026-12-15_0353/`, import-verified.
+- PR `fix/backup-ssh-retry`: the action now retries the keyscan (4 tries, 15 s timeout, about
+  two minutes) and fails with a clear message. The email now says
+  `Backup FAILED at: reach the server over SSH` instead of `setup` with an empty log.
+- **Still to do:** check Server → Security in the Cloudways panel for blocked IPs or an SSH
+  allowlist. If GitHub's addresses are being blocked, retries will not help. The four deploy
+  workflows still inline the old single-attempt keyscan.
+
 **Domain cutover — done 2026-10-01.** DNS, Network Admin and Let's Encrypt were done by John.
 After the switch, every image, PDF and in-page link baked into page content still pointed at the
 staging host. The new certificate does not cover that host, so all of them broke. They were

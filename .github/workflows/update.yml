@@ -64,6 +64,8 @@ jobs:
           host: ${{ secrets.CLOUDWAYS_HOST }}
           user: ${{ secrets.CLOUDWAYS_USER }}
           theme-path: ${{ secrets.CLOUDWAYS_THEME_PATH }}
+          out-dir: ${{ runner.temp }}/update
+          log-file: ${{ runner.temp }}/update.log
 
       - name: Update
         env:
