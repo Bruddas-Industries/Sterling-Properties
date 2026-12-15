@@ -25,9 +25,14 @@ Sterling Properties/
 │   ├── preview/                     ← Static client preview (Vercel)
 │   └── vercel.json                  ← Vercel project root is this folder
 │
-└── arden-franklin/
-    ├── theme/arden-franklin/        ← Property #4 — WordPress theme for the coming-soon splash (forked from Riverbend 1.0.3)
-    ├── preview/                     ← Coming-soon splash page (Vercel)
+├── arden-franklin/
+│   ├── theme/arden-franklin/        ← Property #4 — WordPress theme for the coming-soon splash (forked from Riverbend 1.0.3)
+│   ├── preview/                     ← Coming-soon splash page (Vercel)
+│   └── vercel.json                  ← Vercel project root is this folder
+│
+└── lafayette-morristown/
+    ├── theme/lafayette-morristown/  ← Property #5 — assets only so far (global.css, photos, logos); no WordPress theme yet
+    ├── preview/                     ← Static client preview (forked from Riverbend's)
     └── vercel.json                  ← Vercel project root is this folder
 ```
 
@@ -40,6 +45,7 @@ Sterling Properties/
 | Bellclair at Montclair | `bellclair-montclair` | Live — bellclair.com |
 | Riverbend at Florham Park | `riverbend-florhampark` | Live — riverbendatflorhampark.com |
 | The Arden | `arden-franklin` | Live — theardennj.com (coming-soon splash); full site due end of December |
+| Lafayette Court | `lafayette-morristown` | Static preview built; domain lafayettecourtnj.com |
 
 ## Quick Links
 

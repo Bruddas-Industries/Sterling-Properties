@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated: 2026-11-16.** Update this file when something here changes — it is the first
+**Last updated: 2026-12-14.** Update this file when something here changes — it is the first
 thing to read when picking the project back up.
 
 Environment and deploy details are in [`OPERATIONS.md`](./OPERATIONS.md); architecture and
@@ -890,6 +890,103 @@ Mont.
 **Next:** forward Nina's un-emailed lead 8 (2026-12-09) by hand; then the full site, due end of December. **A copy change now goes in two places,** the preview and the
 theme's patterns or block defaults, and once the page exists on Cloudways in a third (patterns
 are copy-on-insert).
+
+---
+
+## Where Lafayette Court stands
+
+Property #5 of 10: **Lafayette Court**, 70–74 Hill Street, Morristown, NJ 07960. Brief: Nina
+Chichelo's email "Lafayette Court New Website Info & Assets" and her SharePoint share "Lafayette
+Court (Morristown, NJ)" (both 2026-12-14). It is a small building with no website of its own;
+today it has only a Sterling Portfolio page
+(`https://sterlingpropertiesnj.com/sterling-portfolio/lafayette-court/`). The domain
+`lafayettecourtnj.com` is registered in Sterling's GoDaddy. Nina's email says a meeting is set
+for next Monday.
+
+**Stage: static preview built (2026-12-14), not yet on Vercel.** The pages are
+`lafayette-morristown/preview/{index,availability,gallery,residents}.html`, Bellclair's scope: a
+one-page homepage plus Residents, Availability and Gallery. `theme/lafayette-morristown/` holds
+only `assets/` (`global.css`, photos, floor plans, logos, site icons, the share image) until the
+WordPress fork.
+
+**Naming** (decided 2026-12-14): folder and theme `lafayette-morristown`, PHP prefix
+`lafayette_` / `LAFAYETTE_`, CPTs `lc_amenity` / `lc_floor_plan` (ACF groups `group_lc_*`), blocks
+`lafayette/*`, button styles `is-style-lafayette-*`. The Vercel project will be
+`lafayette-morristown-preview` with Root Directory `lafayette-morristown/`.
+
+**Base: Riverbend, not Bellclair.** The preview (`site.js`, `inquiry-popup.js`, page chrome) and
+`global.css` are forked from Riverbend's, which is itself Bellclair's with later fixes (the
+inquiry pop-up, the OSM map fallback, the section 29 bridges). Same light-field, dark-band scheme.
+When this reaches stage 4, fork the theme from Riverbend 1.0.3+ for the same reason.
+
+**Assets.** Nina's zip (`OneDrive_2026-12-15.zip`, 381 files, 1.68 GB) is unpacked into
+ClientOperations `07_Assets/Lafayette Court (Morristown, NJ)/`, synced through OneDrive.
+- **Logos:** Primary, Secondary and Marks in SVG, EPS and PDF. Black/white plus a tan `#BA9C84`;
+  the crown seal reads "2022". **No brand guide and no fonts** were supplied. The preview uses
+  Gilda Display (headings) and Montserrat (labels and body) from Google Fonts as stand-ins that
+  match the wordmark's high-contrast serif.
+- **Floor plans** (`Updated Floorplans/JPG`): The Morris, 1 bed / 1 bath, 725 SF, Floors 1 & 2;
+  The Lafayette, 2 bed / 2 bath, 1,100 SF, eat-in kitchen; The Washington, 2 bed / 2 bath,
+  1,100 SF, bay window (an older drawing). The sheets print **`COLUMBIACOURT@SPGNJ.COM`**.
+- **Photos:** two renovated units, Unit 2 (Dec 2026, the Lafayette layout) and Unit 7 (Sept 2025,
+  the Morris layout): white shaker uppers, dark lowers, white quartz, glass showers. The older
+  model sets (honey oak, granite) are not used. Decision (John, 2026-12-14): **renovated units
+  first**, older sets only for rooms the renovated sets lack. The gallery uses the two renovated
+  sets plus one staged Washington bedroom. Staged photos are captioned "virtually staged" in
+  the gallery. `Elevator.jpg` in the Amanda Sodano folder is a hallway shot, so it is not used
+  as an elevator photo.
+- **No video** (the Videos folder is empty). No Matterport tours; only a Morris intro GIF exists.
+
+**Facts used, with sources:**
+| Fact | Source |
+|---|---|
+| Phone 973.376.0071 | Nina's email |
+| Email `columbiacourt@spgnj.com` | Nina's email: provisional, she has asked Robert Schupp whether Lafayette gets its own |
+| 1 & 2 bedrooms; walk to Morristown's NJ Transit station; elevator; private balconies; in-unit washer/dryer; underground parking garage | Sterling Portfolio page |
+| $3,750, 2 bed / 2 bath, 1,100 SF (Apts 2 and 13); EV charging stations; walk-in closets; 9' ceilings; stainless appliances; cats and small dogs allowed | AppFolio listings (`filters[cities][]=Morristown` returns only Lafayette) |
+| 70 Hill St = 40.793505, −74.470437 | US Census geocoder |
+| Morristown Police non-emergency 973.538.2200; NJNG emergency 1.800.427.5325; JCP&L outage 1.888.544.4877 | townofmorristown.org, njng.com, JCP&L |
+
+**Neighborhood times** (OSRM, measured 2026-12-14 from 70 Hill St; drives are free-flow):
+walks to Washington's Headquarters 8 min, Morristown Station 9, Kings 9, Morristown Medical Center
+10, South Street 12, Mayo Performing Arts Center 14, the library 14, the Green 15. Drives to
+Whole Foods 4 min, the Morris Museum 4, Morristown High School 4, Burnham Park 5, Speedwell Lake 6,
+Frelinghuysen Arboretum 6, Fort Nonsense 6, Convent Station 7, Morris Plains Station 7, Fosterfields
+8, Saint Elizabeth University 8, Trader Joe's (Florham Park) 9, Drew University 10, The Mall at
+Short Hills 16, Newark Airport 31.
+
+### Open — Lafayette Court
+
+**Copy to confirm with the client.** None of these is verified with Sterling:
+- **The email.** `columbiacourt@spgnj.com` is on the contact section, the pop-up, the Residents
+  page and every floor-plan sheet. If Lafayette gets its own address, the sheets need re-exporting
+  too.
+- **Office hours and where the leasing office is.** Unknown; the page says only "Call or send us
+  a message to arrange a visit."
+- **Washer/dryer.** The portfolio page and AppFolio say in-unit washer/dryer, but the same
+  portfolio page and the AppFolio description also say "washer and dryer hookups". The preview
+  says "full-size washer and dryer in every home".
+- **Flooring.** The listings say "hardwood floors"; the preview deliberately says nothing about
+  flooring (the Rivergate lesson).
+- **9-foot ceilings, walk-in closets and balconies in every home,** including The Washington
+  (its sheet is an older drawing).
+- **Quartz.** Claimed only for "renovated homes". How many units are renovated?
+- **Pets.** "Cats and small dogs" from AppFolio; no size limit, fees or deposit stated.
+- **The elevator.** Claimed as "elevator service" only, with no claim about the garage.
+- **Address form.** The site uses "70–74 Hill Street"; AppFolio and the sheets use "70 Hill St".
+- **JCP&L** as Morristown's electric utility (the outage number is JCP&L's; coverage not checked).
+- **"Community Rules & Regulations … filed with your lease in the resident portal"** on the
+  Residents page is carried over from Riverbend.
+- **Sister communities.** The cards are placeholders: Riverbend, Bellclair and Columbia Court
+  (Springfield). Bellclair's client-chosen six are the model.
+- **No brand guide or font licences.** Are Gilda Display and Montserrat acceptable, or is there a
+  brand typeface?
+
+**Not yet done:** the Vercel project; adding `lafayette-morristown-preview.vercel.app` to the Maps
+key's referrers (the OSM fallback covers it until then); the WordPress fork.
+
+**Next:** take the confirm list to the meeting with Nina, then put the preview on Vercel for
+Nina.
 
 ---
 
