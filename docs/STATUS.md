@@ -618,7 +618,7 @@ then the official website closer to the end of December.** She describes a splas
 page of a website with general information and more of a COMING SOON vibe. 'Inquire here for
 more information' etc.", and points to Blue Hill's (`bluehillnj.com`) as the example.
 
-**Stage: splash live at `https://theardennj.com` since the 2026-12-09 domain cutover (see "Domain cutover — theardennj.com" below).** Indexed; Search Console verified by HTML tag (theme 1.0.1, 2026-12-09); leasing phone (732) 917-4956 on the page and in the JSON-LD (theme 1.0.2, 2026-12-14); mail sends through The Arden's own FluentSMTP connection, proved end to end 2026-12-09 after the evening's "Mail outage" (below). The client approved
+**Stage: splash live at `https://theardennj.com` since the 2026-12-09 domain cutover (see "Domain cutover — theardennj.com" below).** Indexed; Search Console verified by HTML tag (theme 1.0.1, 2026-12-09); leasing phone (732) 917-4956 on the page and in the JSON-LD (theme 1.0.2), the thank-you email and the form's error message (theme 1.0.3), 2026-12-14; mail sends through The Arden's own FluentSMTP connection, proved end to end 2026-12-09 after the evening's "Mail outage" (below). The client approved
 the round-4 design, and John decided the splash launches on the multisite as a one-page Arden site
 (it does not stay static). The domain went live before Rob's SMTP connection, as planned. The full
 site follows later, built from the other properties' templates. See **"The WordPress splash"** below.
@@ -853,8 +853,13 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
   fact (linked `tel:+17329174956`) sits between Address and Email in the interest section of the
   preview, the `interest.php` pattern part and live page 5 (database edit, below), and the JSON-LD
   has `telephone`. Live and Vercel verified after a purge; `site-qa.py` heights 6,180 / 6,004 /
-  4,934 px, identical to the preview. The inquiry thank-you email still lists only the address
-  and email.
+  4,934 px, identical to the preview.
+- **Phone in the email and the form error (theme 1.0.3, 2026-12-14, PR #81).** Constants
+  `ARDEN_PHONE` / `ARDEN_PHONE_TEL` in `functions.php`. The thank-you email's contact block lists
+  the phone (`tel:` link) between the address and the email, in the template, the approved preview
+  sample (kept identical) and the plain-text part. The form's failure message reads "Please try
+  again, call us at (732) 917-4956, or email us at …". Verified by rendering the email on the server
+  with `wp eval` (nothing sent); John declined a live test send.
 - **Cutover runbook as planned (go-live.md §5–6), kept for reference:**
   1. When Rob is done: set `ARDEN_MAIL_FROM` to his exact sender, bump `ARDEN_VERSION`, deploy,
      and send one real test inquiry (team email + thank-you).
