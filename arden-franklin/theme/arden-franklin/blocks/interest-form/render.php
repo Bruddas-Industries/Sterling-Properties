@@ -78,8 +78,9 @@ $value = static fn( string $key ): string => esc_attr( $old[ $key ] ?? '' );
     <p class="splash-form__alert" role="alert">
       <?php
       printf(
-        /* translators: %s: email link. */
-        esc_html__( 'Sorry, something went wrong sending your details. Please try again, or email us at %s.', 'arden-franklin' ),
+        /* translators: 1: phone link, 2: email link. */
+        esc_html__( 'Sorry, something went wrong sending your details. Please try again, call us at %1$s, or email us at %2$s.', 'arden-franklin' ),
+        '<a href="tel:' . esc_attr( ARDEN_PHONE_TEL ) . '">' . esc_html( ARDEN_PHONE ) . '</a>',
         '<a href="mailto:' . esc_attr( $recipient ) . '">' . esc_html( $recipient ) . '</a>'
       );
       ?>

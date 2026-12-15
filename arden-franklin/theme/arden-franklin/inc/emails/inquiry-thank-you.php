@@ -142,7 +142,7 @@ if ( ! defined( 'ABSPATH' ) ) {
           <tr>
             <td class="pad" align="center" bgcolor="#FBFAF7" style="background:#FBFAF7; padding:48px 56px;">
               <p class="serif" style="margin:0 0 12px; font-family:'Cormorant', Georgia, 'Times New Roman', serif; font-size:28px; line-height:34px; font-weight:300; color:#4B3D32;">Questions in the meantime?</p>
-              <p class="sans" style="margin:0 0 28px; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:14px; line-height:24px; color:#675A49;">100 Spangenburg Lane, Franklin Township, NJ 08873<br><a href="mailto:<?php echo esc_attr( $contact ); ?>" style="color:#4B3D32; text-decoration:underline;"><?php echo esc_html( $contact ); ?></a></p>
+              <p class="sans" style="margin:0 0 28px; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:14px; line-height:24px; color:#675A49;">100 Spangenburg Lane, Franklin Township, NJ 08873<br><a href="tel:<?php echo esc_attr( ARDEN_PHONE_TEL ); ?>" style="color:#4B3D32; text-decoration:underline;"><?php echo esc_html( ARDEN_PHONE ); ?></a><br><a href="mailto:<?php echo esc_attr( $contact ); ?>" style="color:#4B3D32; text-decoration:underline;"><?php echo esc_html( $contact ); ?></a></p>
               <table role="presentation" class="btn" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
                 <tr>
                   <td align="center" bgcolor="#4B3D32" style="background:#4B3D32;">
