@@ -185,8 +185,8 @@ function arden_seo_schema(): void {
 		'Private, Covered Garage Parking Available', 'Storage Rooms Available',
 	];
 
-	// No telephone, opening hours or geo: none is confirmed yet (STATUS →
-	// "Waiting on Nina"). Add them here when they are.
+	// Telephone from Nina (2026-12-14). No opening hours or geo: neither is
+	// confirmed yet (STATUS → "Waiting on Nina"). Add them here when they are.
 	$graph = [
 		[
 			'@type' => 'WebSite',
@@ -202,6 +202,7 @@ function arden_seo_schema(): void {
 			'description'    => arden_seo_description(),
 			'image'          => [ $img . 'social/share.jpg' ],
 			'logo'           => $img . 'site-icon/site-icon-512.png',
+			'telephone'      => '+1-732-917-4956',
 			'email'          => 'thearden@spgnj.com',
 			'address'        => [
 				'@type'           => 'PostalAddress',

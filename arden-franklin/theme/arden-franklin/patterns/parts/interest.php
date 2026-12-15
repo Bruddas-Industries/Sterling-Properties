@@ -1,7 +1,7 @@
 <?php
 /**
- * Pattern part: the interest list. Address and email from Nina (2026-11-16).
- * There is no phone number yet; add one to the facts when it arrives. The form
+ * Pattern part: the interest list. Address and email from Nina (2026-11-16);
+ * phone from Nina (2026-12-14). The form
  * card is arden/interest-form (inc/leads.php, inc/autoresponder.php).
  */
 ?>
@@ -29,6 +29,16 @@
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
 <p>100 Spangenburg Lane<br>Franklin Township, NJ 08873</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"contact-label"} -->
+<p class="contact-label">Phone</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><a href="tel:+17329174956">(732) 917-4956</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
