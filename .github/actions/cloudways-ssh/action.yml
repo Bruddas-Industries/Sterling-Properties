@@ -15,6 +15,17 @@ inputs:
   theme-path:
     description: Any property's theme-path secret; the WordPress root is derived from it
     required: true
+  out-dir:
+    description: >-
+      Optional. The out-dir the workflow later hands to notify.py. If the server cannot be reached,
+      the failed step and the reason are written there, so the email names the cause instead of
+      "setup" with an empty log.
+    required: false
+    default: ''
+  log-file:
+    description: Optional. The log file the workflow later hands to notify.py.
+    required: false
+    default: ''
 runs:
   using: composite
   steps:
@@ -25,15 +36,39 @@ runs:
         HOST: ${{ inputs.host }}
         SSH_USER: ${{ inputs.user }}
         THEME_PATH: ${{ inputs.theme-path }}
+        OUT_DIR: ${{ inputs.out-dir }}
+        LOG_FILE: ${{ inputs.log-file }}
       run: |
         mkdir -p ~/.ssh
         printf '%s\n' "$KEY" > ~/.ssh/deploy_key
         chmod 600 ~/.ssh/deploy_key
-        ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+        # Fetch the server's host key, retrying: some runners have been unable to reach port 22
+        # for a while (2026-12-13 and -15, both on AWS-hosted runners), and a single 5-second
+        # attempt failed the whole backup without a word of explanation.
+        tries=4
+        keys=""
+        for attempt in $(seq 1 "$tries"); do
+          keys="$(ssh-keyscan -T 15 -H "$HOST" 2>/dev/null || true)"
+          if [ -n "$keys" ]; then break; fi
+          echo "The server did not answer on port 22 (attempt $attempt of $tries)."
+          if [ "$attempt" -lt "$tries" ]; then sleep 20; fi
+        done
+        if [ -z "$keys" ]; then
+          msg="Cannot reach the production server on port 22 after $tries tries over about two minutes. The server itself may be up (check the sites): Cloudways may be refusing SSH from this runner's address. Check Server > Security in the Cloudways panel, then re-run the workflow."
+          echo "::error::$msg"
+          if [ -n "$OUT_DIR" ]; then mkdir -p "$OUT_DIR" && echo "reach the server over SSH" > "$OUT_DIR/step"; fi
+          if [ -n "$LOG_FILE" ]; then echo "$msg" >> "$LOG_FILE"; fi
+          exit 1
+        fi
+        printf '%s\n' "$keys" >> ~/.ssh/known_hosts
+
         app="${THEME_PATH%/wp-content/themes/*}"
         case "$app" in
           */public_html) ;;
-          *) echo "::error::Cannot derive the WordPress root from the theme path"; exit 1 ;;
+          *) echo "::error::Cannot derive the WordPress root from the theme path"
+             if [ -n "$OUT_DIR" ]; then mkdir -p "$OUT_DIR" && echo "find the WordPress root" > "$OUT_DIR/step"; fi
+             exit 1 ;;
         esac
         {
           echo "STERLING_SSH_HOST=$SSH_USER@$HOST"
