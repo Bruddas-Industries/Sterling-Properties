@@ -618,7 +618,7 @@ then the official website closer to the end of December.** She describes a splas
 page of a website with general information and more of a COMING SOON vibe. 'Inquire here for
 more information' etc.", and points to Blue Hill's (`bluehillnj.com`) as the example.
 
-**Stage: splash live at `https://theardennj.com` since the 2026-12-09 domain cutover (see "Domain cutover — theardennj.com" below).** Indexed; Search Console verified by HTML tag (theme 1.0.1, 2026-12-09); mail sends through The Arden's own FluentSMTP connection, proved end to end 2026-12-09 after the evening's "Mail outage" (below). The client approved
+**Stage: splash live at `https://theardennj.com` since the 2026-12-09 domain cutover (see "Domain cutover — theardennj.com" below).** Indexed; Search Console verified by HTML tag (theme 1.0.1, 2026-12-09); leasing phone (732) 917-4956 on the page and in the JSON-LD (theme 1.0.2, 2026-12-14); mail sends through The Arden's own FluentSMTP connection, proved end to end 2026-12-09 after the evening's "Mail outage" (below). The client approved
 the round-4 design, and John decided the splash launches on the multisite as a one-page Arden site
 (it does not stay static). The domain went live before Rob's SMTP connection, as planned. The full
 site follows later, built from the other properties' templates. See **"The WordPress splash"** below.
@@ -708,7 +708,8 @@ HOPA status unless Sterling supplies the wording.
 |---|---|---|
 | Name | **The Arden** — never "at Sterling Pointe" (dropped by Sterling, 2026-11-16; the guide's identity page and business-card mock-up still show it) | Brief; Nina, 2026-11-16 |
 | Address | 100 Spangenburg Lane, Franklin Township, NJ 08873 | Nina, 2026-11-16 |
-| Email | `thearden@spgnj.com`. No phone number yet | Nina, 2026-11-16 |
+| Email | `thearden@spgnj.com` | Nina, 2026-11-16 |
+| Phone | (732) 917-4956 (`tel:+17329174956`; JSON-LD `+1-732-917-4956`) | Nina, 2026-12-14 |
 | Town | Franklin Township, NJ (Somerset County) | Branding proposal cover ("Sterling Pointe, Franklin Township") |
 | Domain | `theardennj.com`, bought by Sterling 2026-11-16 (GoDaddy DNS); live 2026-12-09 | Branding proposal, page 2; Nina, 2026-11-16 |
 | Brand story | "Arden evokes a sense of natural beauty and timeless sophistication… from the wooded trails of Six Mile Run to the gardens and open green spaces of Colonial Park"; vibe board: "Calm, Comfortable, & Contemporary" | Branding proposal, pages 2–3 |
@@ -787,7 +788,7 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
   Leads but emailed to nobody, and the visitor saw the form's error message. The one real inquiry
   in that window, **lead 8 (Nina, 2026-12-09 16:32)**, was never emailed: forward it by hand.
 - **SEO:** the preview's approved title, description and share copy, and JSON-LD with the address,
-  email and Nina's amenity/unit lists. No phone, hours or geo (none confirmed). Search Console:
+  email, phone (from 1.0.2) and Nina's amenity/unit lists. No hours or geo (neither confirmed). Search Console:
   URL-prefix property `https://theardennj.com/`, HTML-tag method, verified 2026-12-09 (theme 1.0.1,
   #76; front page only); `wp-sitemap.xml` submitted. Never remove the tag.
 - **Local:** blog 5, `http://sterling-network.local/arden-franklin/`, front page = page 3 "Home"
@@ -848,6 +849,12 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
     "Couldn't fetch" at first, the usual state right after a submission; it serves 200 to
     Googlebot). No Maps key to update (the splash has no map). The test inquiry
     passed that evening, after the "Mail outage" fix.
+- **Leasing phone (theme 1.0.2, 2026-12-14, PR #79).** Nina confirmed **(732) 917-4956**. A Phone
+  fact (linked `tel:+17329174956`) sits between Address and Email in the interest section of the
+  preview, the `interest.php` pattern part and live page 5 (database edit, below), and the JSON-LD
+  has `telephone`. Live and Vercel verified after a purge; `site-qa.py` heights 6,180 / 6,004 /
+  4,934 px, identical to the preview. The inquiry thank-you email still lists only the address
+  and email.
 - **Cutover runbook as planned (go-live.md §5–6), kept for reference:**
   1. When Rob is done: set `ARDEN_MAIL_FROM` to his exact sender, bump `ARDEN_VERSION`, deploy,
      and send one real test inquiry (team email + thank-you).
@@ -883,7 +890,7 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
   all submissions collected plus an auto-responder; delivery to `thearden@spgnj.com` works
   (tested 2026-12-09).
 
-**Waiting on Nina:** sign-off on the amended SOW; the leasing phone; whether a leasing office or sales centre will be open before launch; the leasing or
+**Waiting on Nina:** sign-off on the amended SOW; whether a leasing office or sales centre will be open before launch; the leasing or
 opening timeline; any renderings, floor plans or site photography; and web licences for Ansam and
 Mont.
 
@@ -912,6 +919,7 @@ rebuilt from patterns, re-apply them.
 | 6 (Bellclair Home) | 2026-10-15 — "By appointment only" added above the hours, and the six community cards replaced. The first attempt dropped the last old card's closing tag, so the page stopped rendering after the hours (contact form and cards missing) for a few minutes. It was restored from the backup and re-applied with a structure check (`restore-and-swap-home.php`: same top-level blocks, balanced block comments, nothing unparsed) | `~/premigration/bellclair-setup/post-6-home-20261015-215218.html` |
 | site 5 (The Arden) | 2026-12-06 — site created on the staging host (`/arden-franklin/`, `blog_public` 0, timezone America/New_York) by WP-CLI; "Hello world!" (1) and "Sample Page" (2) deleted; theme enabled for blog 5 only; page 5 "Home" inserted from `arden-franklin/page-coming-soon` as the front page. A test lead (6) was created and deleted with mail short-circuited | `~/premigration/arden-franklin-setup/network-before-arden-franklin-2026-12-06-1638.sql` |
 | site 5 (The Arden) | 2026-12-09 — domain cutover: `update_blog_details(5)` to `theardennj.com` `/` by WP-CLI (not in Network Admin); 3 staging URLs rewritten to `https://theardennj.com` (`home`, `siteurl`, 1 in page 5; JSON-escaped form 0; `guid` left alone); `blog_public` 1; rewrite rules and object cache flushed | `~/premigration/arden-domain-cutover/wordpress-1661870-6622382-cloudwaysapps-com-arden-franklin--20261209-164050.sql`, `network-wp_blogs-20261209-164052.sql` |
+| 5 (The Arden Home) | 2026-12-14 — Phone fact `(732) 917-4956` added between Address and Email in the interest section via `prod.sh edit` (one nested group; structure check passed). Mirrored in the pattern part and preview | `~/premigration/edits/blog5-post5-20261215-032729.html` |
 | site 4 (Riverbend) | 2026-11-10 — site created on the staging host (`/riverbend-florhampark/`, `blog_public` 0); theme enabled for blog 4 only; pages 4–7 inserted from patterns | `~/premigration/riverbend-setup/network-before-riverbend-2026-11-10-0254.sql` |
 | site 4 (Riverbend) | 2026-11-30 — domain cutover: `wp_blogs` row 4 set to `riverbendatflorhampark.com` `/` by WP-CLI (not in Network Admin); 11 staging URLs rewritten to `https://riverbendatflorhampark.com` (2 in options = `home`/`siteurl`, 9 in page content; JSON-escaped form 0; `guid` left alone); "Hello world!" (1) and "Sample Page" (2) trashed | `~/premigration/domain-cutover/wordpress-1661870-6622382-cloudwaysapps-com-riverbend-florhampark-20261130-190041.sql` |
 | 4–7 (Riverbend) | 2026-11-16 — copy trim: 15 text-only edits (Home 3, Availability 3, Gallery 2, Residents 7) via `prod.sh edit`; structure check passed on each. Mirrored in the patterns and preview, so a re-insert keeps them | `~/premigration/riverbend-copy/site4-riverbend-20261117-005408.sql` (blog 4 tables) + `~/premigration/edits/blog4-post{4,5,6,7}-20261117-*.html` |
