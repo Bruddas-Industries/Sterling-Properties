@@ -1080,15 +1080,23 @@ answer on port 22 within its 5-second default. The server was up (The Arden's de
 03:27 and 03:39 UTC on 12-15, either side of the failure), and no secret, script or runner image
 had changed. Both failing runs were on AWS-hosted GitHub runners; every Azure-hosted run
 succeeded. AWS runners had connected fine eleven times up to 12-02, so something after 12-02
-seems to refuse some runner addresses. Likely candidates are Cloudways' brute-force protection
-or an SSH IP allowlist. Not confirmed yet.
+seems to refuse some runner addresses.
+- **Cloudways panel, checked 2026-12-15:** there is no SSH allowlist. Shell Access is set to
+  "allow all except those blocked by the Cloudways security system" (Imunify360). That system
+  auto-blacklists IPs (115 entries, "distributed attack"), greylists IPs, and locks IPs found on
+  RBLs. Anti-bot "splash screen" events jumped about tenfold from 2026-11-30, the same window in
+  which AWS runners stopped getting through. The most likely cause: shared AWS addresses got
+  greylisted or blocked, and Imunify drops non-web ports for them, so SSH times out silently while
+  the sites stay up. Not tied to a specific runner IP, because GitHub does not log it.
+  Whitelisting GitHub's address ranges is not an option (thousands of ranges, shared with bots).
 - A manual re-run on 12-15 succeeded: `Sterling Backups/daily/2026-12-15_0353/`, import-verified.
 - PR `fix/backup-ssh-retry`: the action now retries the keyscan (4 tries, 15 s timeout, about
   two minutes) and fails with a clear message. The email now says
   `Backup FAILED at: reach the server over SSH` instead of `setup` with an empty log.
-- **Still to do:** check Server → Security in the Cloudways panel for blocked IPs or an SSH
-  allowlist. If GitHub's addresses are being blocked, retries will not help. The four deploy
-  workflows still inline the old single-attempt keyscan.
+- **Still to do:** retries help only if a block expires within two minutes. The durable fix is
+  for the workflow to whitelist its own IP through the Cloudways API before SSH and remove it
+  afterwards. That needs a Cloudways API key as a repo secret. The four deploy workflows still
+  inline the old single-attempt keyscan.
 
 **Domain cutover — done 2026-10-01.** DNS, Network Admin and Let's Encrypt were done by John.
 After the switch, every image, PDF and in-page link baked into page content still pointed at the
