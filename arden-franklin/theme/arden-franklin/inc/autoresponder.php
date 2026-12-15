@@ -75,6 +75,7 @@ function arden_autoresponder_text( string $first, array $rows, string $contact )
 	$lines[] = '';
 	$lines[] = 'The Arden · A Sterling Properties Community';
 	$lines[] = '100 Spangenburg Lane, Franklin Township, NJ 08873';
+	$lines[] = ARDEN_PHONE;
 	$lines[] = $contact;
 	$lines[] = '';
 	$lines[] = "You're receiving this email because you inquired about The Arden. Equal Housing Opportunity.";

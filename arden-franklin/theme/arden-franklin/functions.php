@@ -8,7 +8,7 @@
  * those back from Riverbend.
  */
 
-define( 'ARDEN_VERSION', '1.0.2' );
+define( 'ARDEN_VERSION', '1.0.3' );
 // This property's sending address. FluentSMTP picks its connection by matching
 // the From address against each connection's sender, exactly and case-sensitively,
 // so this must match the sender Rob saves in FluentSMTP character for character
@@ -18,6 +18,10 @@ define( 'ARDEN_VERSION', '1.0.2' );
 define( 'ARDEN_MAIL_FROM', 'thearden@spgnj.com' );
 // Where interest-list submissions go when the form block has no recipient of its own.
 define( 'ARDEN_LEADS_TO', 'thearden@spgnj.com' );
+// Leasing phone (Nina, 2026-12-14), as shown and as dialled. Used by the thank-you
+// email and the form's error message; the page shows it as pattern content.
+define( 'ARDEN_PHONE', '(732) 917-4956' );
+define( 'ARDEN_PHONE_TEL', '+17329174956' );
 // Brand faces are Ansam and Mont, which are commercial and not yet licensed for
 // web; Cormorant and Montserrat stand in. Josefin Sans is the third brand face
 // and is a Google Font. See assets/fonts/README.txt and the @font-face block at
