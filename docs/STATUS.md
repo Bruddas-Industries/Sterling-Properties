@@ -915,7 +915,9 @@ today it has only a Sterling Portfolio page
 `lafayettecourtnj.com` is registered in Sterling's GoDaddy. Nina's email says a meeting is set
 for next Monday.
 
-**Stage: static preview built (2026-12-14), not yet on Vercel.** The pages are
+**Stage: static preview on Vercel (2026-12-14, PR #83).** The client link is
+`https://lafayette-morristown-preview.vercel.app/` (Vercel project `lafayette-morristown-preview`,
+Root Directory `lafayette-morristown/`); not yet sent to Nina. The pages are
 `lafayette-morristown/preview/{index,availability,gallery,residents}.html`, Bellclair's scope: a
 one-page homepage plus Residents, Availability and Gallery. `theme/lafayette-morristown/` holds
 only `assets/` (`global.css`, photos, floor plans, logos, site icons, the share image) until the
@@ -923,8 +925,7 @@ WordPress fork.
 
 **Naming** (decided 2026-12-14): folder and theme `lafayette-morristown`, PHP prefix
 `lafayette_` / `LAFAYETTE_`, CPTs `lc_amenity` / `lc_floor_plan` (ACF groups `group_lc_*`), blocks
-`lafayette/*`, button styles `is-style-lafayette-*`. The Vercel project will be
-`lafayette-morristown-preview` with Root Directory `lafayette-morristown/`.
+`lafayette/*`, button styles `is-style-lafayette-*`. Vercel project `lafayette-morristown-preview`.
 
 **Base: Riverbend, not Bellclair.** The preview (`site.js`, `inquiry-popup.js`, page chrome) and
 `global.css` are forked from Riverbend's, which is itself Bellclair's with later fixes (the
@@ -994,11 +995,10 @@ Short Hills 16, Newark Airport 31.
 - **No brand guide or font licences.** Are Gilda Display and Montserrat acceptable, or is there a
   brand typeface?
 
-**Not yet done:** the Vercel project; adding `lafayette-morristown-preview.vercel.app` to the Maps
-key's referrers (the OSM fallback covers it until then); the WordPress fork.
+**Not yet done:** adding `lafayette-morristown-preview.vercel.app` to the Maps key's referrers
+(the OSM fallback covers it until then); the WordPress fork.
 
-**Next:** take the confirm list to the meeting with Nina, then put the preview on Vercel for
-Nina.
+**Next:** send Nina the preview link and take the confirm list to the meeting with her.
 
 ---
 
