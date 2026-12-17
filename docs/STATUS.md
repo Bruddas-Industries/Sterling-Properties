@@ -917,7 +917,8 @@ for next Monday.
 
 **Stage: static preview on Vercel (2026-12-14, PR #83).** The client link is
 `https://lafayette-morristown-preview.vercel.app/` (Vercel project `lafayette-morristown-preview`,
-Root Directory `lafayette-morristown/`); not yet sent to Nina. The pages are
+Root Directory `lafayette-morristown/`), sent to Nina 2026-12-16 as a reply-all on her brief
+(Chris and Robert Schupp copied), with the open questions below. The pages are
 `lafayette-morristown/preview/{index,availability,gallery,residents}.html`, Bellclair's scope: a
 one-page homepage plus Residents, Availability and Gallery. `theme/lafayette-morristown/` holds
 only `assets/` (`global.css`, photos, floor plans, logos, site icons, the share image) until the
@@ -1000,7 +1001,8 @@ the live preview shows the styled Google map, checked the same day.
 
 **Not yet done:** the WordPress fork.
 
-**Next:** send Nina the preview link and take the confirm list to the meeting with her.
+**Next:** Nina's answers and the meeting with her (the Monday after her 2026-12-14 brief); then
+the first revision round with **edit-site-dev**.
 
 ---
 
