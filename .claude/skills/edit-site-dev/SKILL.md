@@ -130,3 +130,6 @@ or you can pass `--ignore "RefererNotAllowed|maps.googleapis"`.
 5. **Update STATUS** with what changed in this round and any new items for "Copy to confirm".
 6. **Offer a client changelog.** Offer the user a short list of the changes they can paste to
    the client (Nina / Andrew), in plain words with no file names.
+7. **Log the round in Odoo once the user says it was sent:** a dated note on the property's task
+   and a ticked checklist line, as **new-property** → "Tracking in Odoo" describes. Mark the
+   round as sent in STATUS at the same time.

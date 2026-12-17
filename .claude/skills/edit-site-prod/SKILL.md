@@ -156,6 +156,12 @@ everything the client wrote.
   separate job: take a Cloudways backup first, and handle them only when asked.
 - Record anything you change in the STATUS table.
 
+## After any path — note client requests in Odoo
+
+If the client asked for the change, post a dated one-line log note on the property's Odoo task
+once it is live, e.g. "12/20: office hours updated per Nina (theme 1.0.4)". Follow
+**new-property** → "Tracking in Odoo". Internal fixes and refactors need no note.
+
 ## Rules that protect the live sites
 
 - **Writing to production is outward-facing.** Show the dry run, get the user's go-ahead, and
