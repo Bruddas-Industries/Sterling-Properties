@@ -174,6 +174,12 @@ function riverbend_submit_lead( string $form, string $label, string $to, array $
 		}
 	}
 
+	/**
+	 * After the team email, whatever its result. Spam never gets here.
+	 * Google Analytics (inc/analytics.php) hooks in to report the lead.
+	 */
+	do_action( 'riverbend_lead_submitted', $lead_id, $form, $fields, [ 'to' => $to, 'sent' => $sent ] );
+
 	return $sent;
 }
 
