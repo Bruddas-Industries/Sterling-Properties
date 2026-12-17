@@ -132,6 +132,32 @@ When each stage lands, update:
 - `docs/OPERATIONS.md`: "The network" and "Local development" tables, and the Deploying section
 - `README.md`: the sites table and repo tree
 - CLAUDE.md's repo-structure tree
+- the property's **Odoo task** (below)
+
+### Tracking in Odoo
+
+Odoo is where John and Chris see where each site stands and what has been billed. STATUS keeps
+the detail; Odoo gets the milestone and its date. The Odoo project **Sterling Properties LLC** holds
+one task per property, named `<Name>: Website build (<Town>, NJ)`. Each task is assigned to John
+and Chris, with the customer set to The Sterling Properties Group, LLC. The Bellclair and Lafayette
+Court tasks are the model. Look up IDs each time rather than remembering them:
+`odoo_list_projects`, then `odoo_search_tasks` and `odoo_list_task_stages` on that project.
+
+- **Stage 1:** create the task in **In Progress**. Give it the property facts with their source
+  email, the preview link once there is one, and a Done / Open checklist written as `[x]` / `[ ]`.
+- **At each step the client sees**, post a one-line, dated note with `odoo_post_message`
+  (`log_note: true`; `false` emails every follower) and tick the checklist in the description.
+  The steps are: brief received, preview sent, each revision round sent, approval, staging,
+  domain cutover, invoice issued, invoice paid.
+- **A step is done when it actually happens, not when it is prepared.** Claude drafts emails and
+  the user sends them. So log "preview sent" or "round 2 sent" only after the user says it went
+  out, and record that in STATUS at the same moment.
+- **Completed** (state `1_done`): once the site is live and its build invoice is paid, as at
+  Bellclair and Riverbend. Check the invoice with `odoo_search_invoices` rather than assuming it.
+- **The project's visibility is "portal",** so any client contact invited to it can read task
+  descriptions. Internal remarks (pricing, scope debates, frustrations) go in log notes, which
+  portal users don't see, never in the description.
+- If the Odoo connector is unavailable, say so and give the user the note to add by hand.
 
 These skills deliberately contain no per-property facts, so they never need updating for a new
 property.
