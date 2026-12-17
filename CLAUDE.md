@@ -50,7 +50,8 @@ Sterling Properties/
 │
 ├── arden-franklin/                   ← Property #4 — The Arden; coming-soon splash live at theardennj.com
 │   ├── theme/arden-franklin/        ← Splash-only WordPress theme, forked from Riverbend 1.0.3 (2026-12-05)
-│   └── preview/                     ← One-page splash (index.html); the full site follows in December
+│   ├── preview/                     ← One-page splash (index.html), as approved and launched
+│   └── preview-full/                ← Full-site preview (2026-12-16): a new design with its own arden.css/arden.js
 │
 ├── lafayette-morristown/             ← Property #5 — Lafayette Court, Morristown; static preview (2026-12-14)
 │   ├── theme/lafayette-morristown/  ← Assets only so far (global.css forked from Riverbend's); no PHP yet
