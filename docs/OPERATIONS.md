@@ -219,12 +219,19 @@ admins can see Leads, and they cannot be created by hand.
 ("Sterling Properties"). Each property has one web data stream, and the stream's measurement ID
 (`G-…`) goes in the theme. The static previews on Vercel are not tagged, deliberately.
 
-| Site | GA4 property | Measurement ID (`<PREFIX>_GA_ID`) |
-|------|--------------|-----------------------------------|
-| rivergatenj.com | Rivergate | not yet created |
-| bellclair.com | Bellclair | not yet created |
-| riverbendatflorhampark.com | Riverbend | not yet created |
-| theardennj.com | The Arden | not yet created |
+Account **Sterling Properties** (`421371364`), created 2026-12-16 under John's Google login
+(jjosephsen@bruddasindustries.com). Account-level **Administrators**: John and Chris
+(cjosephsen@bruddasindustries.com). Nina is to be added later, and her address must be a Google
+account (Sterling's mail is not Google Workspace). Account data sharing: Technical support and
+Modeling/benchmarks on; "Google products & services" and "Recommendations for your business"
+off. The Data Processing Terms (GDPR) were not accepted. They are not needed for New Jersey sites.
+
+| Site | GA4 property (ID) | Web stream ID | Measurement ID (`<PREFIX>_GA_ID`) |
+|------|-------------------|---------------|-----------------------------------|
+| rivergatenj.com | Rivergate - rivergatenj.com (`570702698`) | `16567961791` | `G-R3RGQF6346` |
+| bellclair.com | Bellclair - bellclair.com (`570712795`) | `16567934342` | `G-J1C8J240Z6` |
+| riverbendatflorhampark.com | Riverbend - riverbendatflorhampark.com (`570695538`) | `16567859026` | `G-L1XZSBV7TT` |
+| theardennj.com | The Arden - theardennj.com (`570689576`) | `16567910500` | `G-NBVLMKC11E` |
 
 **The theme side** is `inc/analytics.php` (Rivergate 1.18.5, Bellclair 1.1.5, Riverbend 1.0.4,
 The Arden 1.0.4 onward). It prints the gtag.js tag and sends three events of its own:
@@ -251,13 +258,15 @@ and in GA → Realtime from a logged-out browser. Submit a form to see `generate
 with the client's OK, because it emails the leasing office.
 
 **Per-property settings in GA (Admin), set when the property is created:**
-- Time zone America/New_York, currency USD; industry Real Estate.
-- **Data retention → 14 months.** The default is 2 months, which makes year-over-year
+- Time zone America/New_York, currency USD; industry Real Estate, size Medium.
+- **Data retention → 14 months** (event data; user data already defaults to 14). The default is 2 months, which makes year-over-year
   comparisons impossible.
-- **Key events:** mark `generate_lead`. It shows up for marking only after its first hit, so
-  you can also create it ahead of time under Admin → Key events → New key event. Optionally
-  mark `phone_click` too.
-- Google signals off (Admin → Data collection), matching the tag.
+- **Key events:** star `generate_lead` under Admin → Data display → Events. GA (2026) has no
+  way to create a key event before its first hit, so the star can only be set once a real lead
+  has come in after the deploy. Optionally star `phone_click` too. The "Generate leads" business
+  objective pre-created `close_convert_lead` and `qualify_lead` as key events. The sites never
+  send them, so they stay empty and are harmless.
+- Google signals off (Admin → Data collection). New properties default to off, matching the tag.
 - Link Search Console (Admin → Product links). The person linking must be an owner of the
   property's Search Console property, which John verified.
 

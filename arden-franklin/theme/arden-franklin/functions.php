@@ -12,7 +12,7 @@ define( 'ARDEN_VERSION', '1.0.4' );
 // Google Analytics 4 measurement ID (G-…) of this property's web data stream,
 // in the Sterling Properties GA account. '' turns analytics off (inc/analytics.php;
 // OPERATIONS → Analytics).
-define( 'ARDEN_GA_ID', '' );
+define( 'ARDEN_GA_ID', 'G-NBVLMKC11E' );
 // This property's sending address. FluentSMTP picks its connection by matching
 // the From address against each connection's sender, exactly and case-sensitively,
 // so this must match the sender Rob saves in FluentSMTP character for character

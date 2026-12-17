@@ -8,7 +8,7 @@ define( 'BELLCLAIR_VERSION', '1.1.5' );
 // Google Analytics 4 measurement ID (G-…) of this property's web data stream,
 // in the Sterling Properties GA account. '' turns analytics off (inc/analytics.php;
 // OPERATIONS → Analytics).
-define( 'BELLCLAIR_GA_ID', '' );
+define( 'BELLCLAIR_GA_ID', 'G-J1C8J240Z6' );
 // Same referrer-restricted key as Rivergate (OPERATIONS trap 7): every domain
 // Bellclair is served from must be in its allowed referrers.
 define( 'BELLCLAIR_MAPS_API_KEY', 'AIzaSyBC-Y1aEPHAfptChXYDDZy210906U5IKVE' );

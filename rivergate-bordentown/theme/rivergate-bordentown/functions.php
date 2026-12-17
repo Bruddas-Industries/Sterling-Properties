@@ -11,7 +11,7 @@ define( 'RIVERGATE_VERSION', '1.18.5' );
 // Google Analytics 4 measurement ID (G-…) of this property's web data stream,
 // in the Sterling Properties GA account. '' turns analytics off (inc/analytics.php;
 // OPERATIONS → Analytics).
-define( 'RIVERGATE_GA_ID', '' );
+define( 'RIVERGATE_GA_ID', 'G-R3RGQF6346' );
 define( 'RIVERGATE_MAPS_API_KEY', 'AIzaSyBC-Y1aEPHAfptChXYDDZy210906U5IKVE' ); // Add your Google Maps API key here
 // This property's sending address. FluentSMTP picks its connection by matching
 // the From address against each connection's sender, exactly and case-sensitively,
