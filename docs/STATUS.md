@@ -1140,12 +1140,17 @@ Rivergate 1.18.5, Bellclair 1.1.5, Riverbend 1.0.4, Arden 1.0.4). Varnish was pu
 pages with the right ID, and a logged-out visit to each site showed in GA → Realtime. A browser
 logged in to WordPress sends nothing, as designed. Headless-browser test visits were accepted
 but never showed in Realtime (GA's bot filter), so test with a real, logged-out browser window.
-- **Still to do:** after the first real lead per site, star `generate_lead` as a key event
-  (Admin → Events). Add Nina as an Administrator once John has her Google-account address.
-  Link Search Console per property (Admin → Product links).
+- **Done 2026-12-19:** `generate_lead` is a key event on all four properties (created ahead of
+  the first lead), and each property is linked to its Search Console property.
+- **Still to do:** John adds Nina as an Administrator himself. After the first real lead on each
+  site, confirm `generate_lead` shows under Reports → Key events.
 - **Privacy disclosure.** Google's Analytics terms require each site to disclose its use of
-  Google Analytics in a privacy policy. No site has one, and Sterling's own
-  `/privacy-policy/` is a 404 (copy constraints, below). Raise this with Sterling.
+  Google Analytics in a privacy policy. One policy can cover every property if it names them and
+  every site links it (usually from the footer). It does not need to live on each domain, and
+  Google is never given its URL. No site has one, and Sterling has none to link to: the pages on
+  `sterlingpropertiesnj.com` are home, about, portfolio, availability, contact, survey and
+  thank-you, and `/privacy-policy/` is a 404 (copy constraints, below). John is raising it with
+  Sterling.
 - Lafayette and later properties get their ID at go-live (`new-property` → go-live §10b).
 
 **Nightly backup failed twice: GitHub could not reach the server over SSH (2026-12-13, -15).**
