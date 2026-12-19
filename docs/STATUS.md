@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated: 2026-12-16.** Update this file when something here changes — it is the first
+**Last updated: 2026-12-19.** Update this file when something here changes — it is the first
 thing to read when picking the project back up.
 
 Environment and deploy details are in [`OPERATIONS.md`](./OPERATIONS.md); architecture and
@@ -1135,12 +1135,14 @@ six and confirm each lands on the right property.
 live site (OPERATIONS → Analytics has the IDs). The theme side is `inc/analytics.php` in all
 four live themes (the tag, `generate_lead` on saved leads, phone/email clicks), switched on by
 `<PREFIX>_GA_ID`. The four GA properties and streams were created 2026-12-16, with 14-month
-retention and Google signals off. Chris is an Administrator. The IDs are in the themes on branch
-`feature/google-analytics` (Rivergate 1.18.5, Bellclair 1.1.5, Riverbend 1.0.4, Arden 1.0.4).
-- **Still to do:** merge (it deploys all four), purge Varnish on all four domains, confirm the
-  tag is on logged-out pages and hits show in GA → Realtime. After the first real lead per
-  site, star `generate_lead` as a key event. Add Nina as an Administrator once John has her
-  Google-account address. Link Search Console per property (Admin → Product links).
+retention and Google signals off. Chris is an Administrator. **Live since 2026-12-19** (PR #89:
+Rivergate 1.18.5, Bellclair 1.1.5, Riverbend 1.0.4, Arden 1.0.4). Varnish was purged on all four domains, the tag is on logged-out
+pages with the right ID, and a logged-out visit to each site showed in GA → Realtime. A browser
+logged in to WordPress sends nothing, as designed. Headless-browser test visits were accepted
+but never showed in Realtime (GA's bot filter), so test with a real, logged-out browser window.
+- **Still to do:** after the first real lead per site, star `generate_lead` as a key event
+  (Admin → Events). Add Nina as an Administrator once John has her Google-account address.
+  Link Search Console per property (Admin → Product links).
 - **Privacy disclosure.** Google's Analytics terms require each site to disclose its use of
   Google Analytics in a privacy policy. No site has one, and Sterling's own
   `/privacy-policy/` is a 404 (copy constraints, below). Raise this with Sterling.
