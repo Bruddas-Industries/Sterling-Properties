@@ -261,14 +261,19 @@ with the client's OK, because it emails the leasing office.
 - Time zone America/New_York, currency USD; industry Real Estate, size Medium.
 - **Data retention → 14 months** (event data; user data already defaults to 14). The default is 2 months, which makes year-over-year
   comparisons impossible.
-- **Key events:** star `generate_lead` under Admin → Data display → Events. GA (2026) has no
-  way to create a key event before its first hit, so the star can only be set once a real lead
-  has come in after the deploy. Optionally star `phone_click` too. The "Generate leads" business
-  objective pre-created `close_convert_lead` and `qualify_lead` as key events. The sites never
-  send them, so they stay empty and are harmless.
+- **Key events:** create `generate_lead` in advance. Admin → Data display → Events → Create
+  event → **Create with code**, name `generate_lead`, turn on *Mark as key event*, choose *Don't
+  set a default key event value* and count once per event. It then shows starred with "No stream
+  data detected" until the first lead arrives. (Done for all four on 2026-12-19.) Optionally star
+  `phone_click` once it has fired. The "Generate leads" business objective pre-created
+  `close_convert_lead` and `qualify_lead` as key events. The sites never send them, so they stay
+  empty and are harmless.
 - Google signals off (Admin → Data collection). New properties default to off, matching the tag.
-- Link Search Console (Admin → Product links). The person linking must be an owner of the
-  property's Search Console property, which John verified.
+- **Link Search Console** (Admin → Product links → Search Console links → Link): pick the
+  property's URL-prefix Search Console property, then its web stream. The person linking must be
+  a verified owner in Search Console (John is, for all four). GA publishes the Search Console
+  reports (Queries, Google organic search traffic) under Reports on its own. All four linked
+  2026-12-19.
 
 ---
 
