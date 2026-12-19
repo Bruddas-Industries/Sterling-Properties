@@ -7,7 +7,11 @@
 
 // Brand fonts (Logam + Noyh Geometric Slim) load via @font-face in global.css —
 // the .otf files live in assets/fonts/. No external font request needed.
-define( 'RIVERGATE_VERSION', '1.18.4' );
+define( 'RIVERGATE_VERSION', '1.18.5' );
+// Google Analytics 4 measurement ID (G-…) of this property's web data stream,
+// in the Sterling Properties GA account. '' turns analytics off (inc/analytics.php;
+// OPERATIONS → Analytics).
+define( 'RIVERGATE_GA_ID', 'G-R3RGQF6346' );
 define( 'RIVERGATE_MAPS_API_KEY', 'AIzaSyBC-Y1aEPHAfptChXYDDZy210906U5IKVE' ); // Add your Google Maps API key here
 // This property's sending address. FluentSMTP picks its connection by matching
 // the From address against each connection's sender, exactly and case-sensitively,
@@ -24,6 +28,8 @@ require_once get_template_directory() . '/inc/email-settings.php';
 require_once get_template_directory() . '/inc/inquiry-popup.php';
 // Titles, descriptions, Open Graph, JSON-LD, sitemap exclusions, author lockdown.
 require_once get_template_directory() . '/inc/seo.php';
+// Google Analytics 4: the tag, lead events, phone/email clicks.
+require_once get_template_directory() . '/inc/analytics.php';
 
 
 // ---------------------------------------------------------------------------

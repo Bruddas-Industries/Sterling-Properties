@@ -4,7 +4,11 @@
  * Bellclair at Montclair, forked from rivergate-bordentown.
  */
 
-define( 'BELLCLAIR_VERSION', '1.1.4' );
+define( 'BELLCLAIR_VERSION', '1.1.5' );
+// Google Analytics 4 measurement ID (G-…) of this property's web data stream,
+// in the Sterling Properties GA account. '' turns analytics off (inc/analytics.php;
+// OPERATIONS → Analytics).
+define( 'BELLCLAIR_GA_ID', 'G-J1C8J240Z6' );
 // Same referrer-restricted key as Rivergate (OPERATIONS trap 7): every domain
 // Bellclair is served from must be in its allowed referrers.
 define( 'BELLCLAIR_MAPS_API_KEY', 'AIzaSyBC-Y1aEPHAfptChXYDDZy210906U5IKVE' );
@@ -28,6 +32,8 @@ require_once get_template_directory() . '/inc/email-settings.php';
 require_once get_template_directory() . '/inc/inquiry-popup.php';
 // Titles, descriptions, Open Graph, JSON-LD, sitemap exclusions, author lockdown.
 require_once get_template_directory() . '/inc/seo.php';
+// Google Analytics 4: the tag, lead events, phone/email clicks.
+require_once get_template_directory() . '/inc/analytics.php';
 
 
 // ---------------------------------------------------------------------------

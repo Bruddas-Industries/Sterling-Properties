@@ -78,6 +78,9 @@ must be deliberate. `php -l` every PHP file using Local's PHP
   `admin_email`, which is a developer address.
 - **Sending address:** `<PREFIX>_MAIL_FROM` in `functions.php`. FluentSMTP matches it exactly
   against its connections' senders, so it must equal the new property's connection (go-live §5).
+- **Set `<PREFIX>_GA_ID` to `''`** in `functions.php`. Left as the base property's ID, the new
+  site would report into the base property's Google Analytics from launch day. It gets its own
+  ID at go-live (OPERATIONS → Analytics).
 
 ## 5. Build the patterns from the preview
 

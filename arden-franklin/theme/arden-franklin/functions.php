@@ -8,7 +8,11 @@
  * those back from Riverbend.
  */
 
-define( 'ARDEN_VERSION', '1.0.3' );
+define( 'ARDEN_VERSION', '1.0.4' );
+// Google Analytics 4 measurement ID (G-…) of this property's web data stream,
+// in the Sterling Properties GA account. '' turns analytics off (inc/analytics.php;
+// OPERATIONS → Analytics).
+define( 'ARDEN_GA_ID', 'G-NBVLMKC11E' );
 // This property's sending address. FluentSMTP picks its connection by matching
 // the From address against each connection's sender, exactly and case-sensitively,
 // so this must match the sender Rob saves in FluentSMTP character for character
@@ -39,6 +43,8 @@ require_once get_template_directory() . '/inc/autoresponder.php';
 require_once get_template_directory() . '/inc/email-settings.php';
 // Titles, descriptions, Open Graph, JSON-LD, author lockdown.
 require_once get_template_directory() . '/inc/seo.php';
+// Google Analytics 4: the tag, lead events, phone/email clicks.
+require_once get_template_directory() . '/inc/analytics.php';
 
 
 // ---------------------------------------------------------------------------

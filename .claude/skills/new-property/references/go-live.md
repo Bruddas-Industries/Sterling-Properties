@@ -100,6 +100,11 @@ In order:
     HTML file instead, serve that file from `inc/seo.php` (Riverbend's `parse_request` hook is
     the example), never from the shared web root, and purge its URL after the deploy, because
     Varnish caches the earlier 404. Never remove either afterwards, because Google re-checks.
+10b. **Google Analytics:** in the Sterling Properties GA account, create the property and its
+    web data stream for `https://<domain>`, and apply the per-property settings in
+    OPERATIONS → Analytics. Put the stream's measurement ID in `<PREFIX>_GA_ID` and ship it in
+    the same version bump as the Search Console token, then purge. The tag only runs once
+    `blog_public` is 1, so it starts with indexing. Check GA → Realtime from a logged-out browser.
 11. **Verify** with `python scripts/site-qa.py https://<domain>/ …`. Also check the redirects:
     `www` → apex, and `http` → `https`.
 12. **Add the property to `scripts/maintenance/sites.txt`**, with its domain and the same pages
