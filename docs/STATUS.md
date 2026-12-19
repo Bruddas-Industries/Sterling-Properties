@@ -48,7 +48,7 @@ Property #1 of 10. **Live at `https://rivergatenj.com`** since the 2026-10-01 do
   as native block patterns + dynamic blocks
 
 Bellclair (below) is property #2. Riverbend (below that) is property #3, live at riverbendatflorhampark.com since 2026-11-30.
-The Arden (below that) is property #4: its coming-soon splash is live at theardennj.com since 2026-12-09, with Search Console verified and its inquiry emails delivering through its own mail connection (fixed the same evening). The other
+The Arden (below that) is property #4: its coming-soon splash is live at theardennj.com since 2026-12-09, with Search Console verified and its inquiry emails delivering through its own mail connection (fixed the same evening); its full-site preview (`preview-full/`) is in round 1. The other
 six have not been started. Everything in
 `OPERATIONS.md` and the conventions in `CLAUDE.md` is written to be inherited by those forks.
 
@@ -879,7 +879,59 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
       OPERATIONS (network table, TLS list) and README.
   The staging link shows a certificate warning, so it is for internal review only, not for Nina.
 
+### The full-site preview (round 1, 2026-12-16, `feature/arden-full-preview`)
+
+`arden-franklin/preview-full/`, beside the splash (`preview/`, untouched). Five pages: Home,
+Residences, Amenities, Neighborhood, Contact. Gallery and Availability wait for real photography
+and units. Served at `https://arden-franklin-preview.vercel.app/preview-full/` once merged (the
+project root is `arden-franklin/`, so no Vercel change). **Not yet sent to Nina.**
+
+- **A new design, not the Rivergate template.** John chose it after a review of three
+  references (2026-12-16): Canterly Place (line-drawn intro, threading rules), Kinsley (split
+  panels, stacked type) and Blue Hill (inset-photo collages). Leadership likes a site that
+  feels "alive" on desktop and on phones. Motion and layout ideas only; nothing is copied.
+  The signature is the client's own contour texture.
+- **The home intro** (John: "build the full sequence, tone it down if needed"): the contour lines
+  draw, the logo writes on at the centre, the screen splits to open the photo, then the tagline
+  rises (about 5 s). It plays once per browser session; any scroll, click or key skips it;
+  `?intro=1` replays it for review; reduced-motion visitors see the finished hero. Scrolling the
+  hero then opens the photo to the full screen with the splash's "Natural beauty, timeless
+  sophistication." To tone it down, shorten the timeline in `assets/js/arden.js` (section 3).
+- **Other motion:** headings rise line by line, photos open like a curtain and drift (parallax),
+  the introduction's words fill in as they scroll, a contour "thread" draws between sections, a
+  scroll-driven marquee, a pinned photo carousel beside the residences panel, residence features
+  that swap the pinned photo as each reaches the centre, a place photo that follows the pointer
+  (desktop only), a full-screen menu, and an Espresso curtain between pages.
+- **Its own stylesheet and script.** `preview-full/assets/css/arden.css` and `assets/js/arden.js`,
+  not the theme's `global.css`: anything under `theme/arden-franklin/` deploys to the live
+  splash on merge, so the new design stays out of the theme until the WordPress build, when
+  `arden.css` becomes the theme's `global.css` and `arden.js` its `main.js` (plain JS, no
+  libraries). The pages read the theme's logos, icons, badges and contour SVG without changing
+  them. Sharper 1600px logo crops from the SharePoint originals are in
+  `preview-full/assets/img/brand/`.
+- **Photography is Unsplash stock,** hotlinked and listed in `preview-full/IMAGES.md`; every page
+  footer says so. Nothing from the vibe board is used (unknown licence).
+- **Fonts.** John (2026-12-16): use the brand faces; Sterling holds the licences. The files are
+  not in SharePoint, so Cormorant and Montserrat still stand in; the `@font-face` block at the
+  top of `arden.css` is ready to uncomment once the files are in
+  `theme/arden-franklin/assets/fonts/`.
+- **Copy** reuses the splash's approved text (intro, setting, places, both lists, contact facts).
+  New short lines are marked in the HTML comments and listed below.
+- **No map.** The US Census geocoder does not know 100 Spangenburg Lane (a new road), so a map pin
+  could land in the wrong place; the Neighborhood page shows the address and contact buttons.
+
 ### Open — The Arden
+
+**Copy to confirm with the client (full-site preview).** Ours, not Sterling's:
+- The one-line descriptions under each unit feature and amenity (Residences and Amenities pages),
+  e.g. "A private place outdoors for morning coffee and the evening air." In particular: does
+  **every** residence have a balcony and in-unit laundry, or only some? (Nina's list says
+  "Balconies" and "In-Unit Laundry" without "select".)
+- Headings: "Every detail, considered.", "A calm place to come home to.", "Life's next chapter,
+  at home.", "Enjoy life's next chapter." and "Homes designed for calm, comfortable everyday
+  living."
+- Pet Friendly is shown with the Dog Park rather than as its own amenity.
+- A map pin or coordinates for 100 Spangenburg Lane, before a map is added.
 
 **Copy to confirm with the client.** None of these is verified with Sterling:
 - **What the building is.** Beyond the amenity and unit-feature lists (Nina, round 3), the page
@@ -896,10 +948,11 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
   (tested 2026-12-09).
 
 **Waiting on Nina:** sign-off on the amended SOW; whether a leasing office or sales centre will be open before launch; the leasing or
-opening timeline; any renderings, floor plans or site photography; and web licences for Ansam and
-Mont.
+opening timeline; any renderings, floor plans or site photography; and the Ansam and Mont webfont
+files (Sterling holds the licences, John 2026-12-16; `.woff2` names in `assets/fonts/README.txt`).
 
-**Next:** forward Nina's un-emailed lead 8 (2026-12-09) by hand; then the full site, due end of December. **A copy change now goes in two places,** the preview and the
+**Next:** forward Nina's un-emailed lead 8 (2026-12-09) by hand; John reviews the full-site
+preview (round 1, above), then it goes to Nina; then the WordPress build, due end of December. **A copy change now goes in two places,** the preview and the
 theme's patterns or block defaults, and once the page exists on Cloudways in a third (patterns
 are copy-on-insert).
 
