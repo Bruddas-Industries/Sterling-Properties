@@ -48,7 +48,7 @@ Property #1 of 10. **Live at `https://rivergatenj.com`** since the 2026-10-01 do
   as native block patterns + dynamic blocks
 
 Bellclair (below) is property #2. Riverbend (below that) is property #3, live at riverbendatflorhampark.com since 2026-11-30.
-The Arden (below that) is property #4: its coming-soon splash is live at theardennj.com since 2026-12-09, with Search Console verified and its inquiry emails delivering through its own mail connection (fixed the same evening); its full-site preview (`preview-full/`) is in round 1. The other
+The Arden (below that) is property #4: its coming-soon splash is live at theardennj.com since 2026-12-09, with Search Console verified and its inquiry emails delivering through its own mail connection (fixed the same evening); its full-site preview (`preview-full/`) went to Nina as round 1 on 2026-12-19. The other
 six have not been started. Everything in
 `OPERATIONS.md` and the conventions in `CLAUDE.md` is written to be inherited by those forks.
 
@@ -884,7 +884,8 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
 `arden-franklin/preview-full/`, beside the splash (`preview/`, untouched). Five pages: Home,
 Residences, Amenities, Neighborhood, Contact. Gallery and Availability wait for real photography
 and units. Served at `https://arden-franklin-preview.vercel.app/preview-full/` once merged (the
-project root is `arden-franklin/`, so no Vercel change). **Not yet sent to Nina.**
+project root is `arden-franklin/`, so no Vercel change). **Sent to Nina 2026-12-19** (John, "The
+Arden Full Website Preview"); waiting on her feedback.
 
 - **A new design, not the Rivergate template.** John chose it after a review of three
   references (2026-12-16): Canterly Place (line-drawn intro, threading rules), Kinsley (split
@@ -951,8 +952,8 @@ project root is `arden-franklin/`, so no Vercel change). **Not yet sent to Nina.
 opening timeline; any renderings, floor plans or site photography; and the Ansam and Mont webfont
 files (Sterling holds the licences, John 2026-12-16; `.woff2` names in `assets/fonts/README.txt`).
 
-**Next:** forward Nina's un-emailed lead 8 (2026-12-09) by hand; John reviews the full-site
-preview (round 1, above), then it goes to Nina; then the WordPress build, due end of December. **A copy change now goes in two places,** the preview and the
+**Next:** forward Nina's un-emailed lead 8 (2026-12-09) by hand (not recorded as done); Nina's feedback on
+the full-site preview (round 1, sent 2026-12-19), then the next round with **edit-site-dev**; then the WordPress build, due end of December. **A copy change now goes in two places,** the preview and the
 theme's patterns or block defaults, and once the page exists on Cloudways in a third (patterns
 are copy-on-insert).
 
@@ -1142,6 +1143,10 @@ logged in to WordPress sends nothing, as designed. Headless-browser test visits 
 but never showed in Realtime (GA's bot filter), so test with a real, logged-out browser window.
 - **Done 2026-12-19:** `generate_lead` is a key event on all four properties (created ahead of
   the first lead), and each property is linked to its Search Console property.
+- **Not yet sent to Nina:** the "Google Analytics is live" email is drafted (2026-12-19) and goes
+  out after John and Chris test it together.
+- **Odoo:** tracked on the task "All sites: Google Analytics 4" in the Sterling Properties LLC
+  project (created 2026-12-19), not on the per-property tasks.
 - **Still to do:** John adds Nina as an Administrator himself. After the first real lead on each
   site, confirm `generate_lead` shows under Reports → Key events.
 - **Privacy disclosure.** Google's Analytics terms require each site to disclose its use of
@@ -1194,8 +1199,7 @@ oEmbed author fields, which all exposed the developer login.
   works if the theme serves the file, as Riverbend's `inc/seo.php` does; never put it in the
   network-shared web root, where every property's domain would serve it. Do not remove it: Google
   re-checks it. **A property fork must drop or replace this token.**
-- Still open, none of it ours to do: Search Console (needs a DNS TXT record — Sterling's DNS),
-  Google Business Profile, the link from the Sterling portfolio page, listing-site URLs. Tracked
+- Still open, none of it ours to do: Google Business Profile, the link from the Sterling portfolio page, listing-site URLs. Tracked
   with the user outside the repo.
 - **Copy bug on the live Availability page**: "Compare all eight layouts" — there are nine.
   It is page content (DB), so fix it in wp-admin, and in `patterns/page-availability.php`.
