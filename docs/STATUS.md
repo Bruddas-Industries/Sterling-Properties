@@ -715,7 +715,7 @@ HOPA status unless Sterling supplies the wording.
 | Brand story | "Arden evokes a sense of natural beauty and timeless sophistication… from the wooded trails of Six Mile Run to the gardens and open green spaces of Colonial Park"; vibe board: "Calm, Comfortable, & Contemporary" | Branding proposal, pages 2–3 |
 | Palette | Espresso `#4B3D32`, Walnut `#675A49`, Sage Mountain `#999381`, Intrigue `#818981`, Stone `#CCC9C0`, plus white and black | Branding proposal, page 4 |
 | Typefaces | Ansam (headlines, tagline), Mont (headlines, sub-heads, body), Josefin Sans (sub-heads, body). The font packet also shows Craw Modern, with no stated use | Branding proposal, pages 4–5 |
-| Logos | PNGs only (3840×2160 canvases): "THE ARDEN" and "ARDEN" full logos and the "ar" mark, each in beige, black, dark brown, green and white | SharePoint `07_Assets/The Arden/Branding & Logos/LOGOS/PNG` |
+| Logos | **Wordmark: vector** (Nina, 2026-12-21; SVG/AI/EPS/PDF in espresso, black and white). No Stone version was supplied, so the site's Stone SVG is the same file with the brand Stone fill. The standalone **"ar" mark is still PNG only**: it is a different drawing from the "ar" in the wordmark, and no vector was supplied | SharePoint `07_Assets/The Arden/Vector Logos`; the mark in `Branding & Logos/LOGOS/PNG` |
 
 **Brand and build.**
 - `global.css` is Riverbend's, re-skinned by the same kind of scripted exact-match transform
@@ -860,6 +860,11 @@ old site), Riverbend's Search Console file, and every Riverbend pattern but the 
   sample (kept identical) and the plain-text part. The form's failure message reads "Please try
   again, call us at (732) 917-4956, or email us at …". Verified by rendering the email on the server
   with `wp eval` (nothing sent); John declined a live test send.
+- **Vector logo (theme 1.0.5, 2026-12-22, branch `feature/arden-vector-logos`; live once merged).**
+  Header, hero and footer use `the-arden-logo-{stone,espresso}.svg`. The PNGs of the same names stay,
+  re-rendered from the vector, because email clients do not show SVG (the thank-you email uses the
+  Stone one). The share image was rebuilt with the new logo. No page content changes. The "ar" mark
+  (site icons, the faint watermark, the form's thank-you) is unchanged; ask Nina for its vector.
 - **Cutover runbook as planned (go-live.md §5–6), kept for reference:**
   1. When Rob is done: set `ARDEN_MAIL_FROM` to his exact sender, bump `ARDEN_VERSION`, deploy,
      and send one real test inquiry (team email + thank-you).
