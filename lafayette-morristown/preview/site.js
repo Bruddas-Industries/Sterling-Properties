@@ -20,12 +20,12 @@
   /* Floor plans — from the 2026 "Updated Floorplans" sheets (SharePoint,
      Marketing Collateral/Floorplans). Ordered smallest -> largest; the two
      1,100 sq ft plans follow the sheets' order. Each sheet says "Floor 1 & 2"
-     and shows a balcony, a walk-in closet and laundry. No Matterport tours
-     yet: the SharePoint folder has only a Matterport intro GIF for the Morris
-     (STATUS -> Copy to confirm). */
+     and shows a balcony, a walk-in closet and laundry. Matterport:
+     the Morris tour is from Nina (2026-12-21); she is sending the Washington's.
+     None supplied for the Lafayette. */
   var PLANS = {
     morris:     { name: 'The Morris', code: 'Floors 1 & 2 · Balcony', bed: 1, bath: 1, sqft: '725',
-                  where: 'Balcony', img: 'morris.jpg', mp: null },
+                  where: 'Balcony', img: 'morris.jpg', mp: MATTERPORT + 'ZuBkm4Xjxxb' },
     lafayette:  { name: 'The Lafayette', code: 'Floors 1 & 2 · Eat-in kitchen · Balcony', bed: 2, bath: 2, sqft: '1,100',
                   where: 'Eat-in kitchen', img: 'lafayette.jpg', mp: null },
     washington: { name: 'The Washington', code: 'Floors 1 & 2 · Bay window · Balcony', bed: 2, bath: 2, sqft: '1,100',

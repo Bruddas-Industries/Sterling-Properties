@@ -11,7 +11,7 @@
      2  Contour lines      9  Threads draw on scroll
      3  Home intro        10  Carousel
      4  Curtain + page     11  Feature swap (residences)
-        transitions       12  Places: photo follows the pointer
+        transitions       12  (removed: the Places photo is CSS)
      5  Header + hero     13  Marquee
         scroll            14  Menu
      6  Reveals           15  Inquiry form
@@ -365,39 +365,6 @@
       entries.forEach(function (en) { if (en.isIntersecting) set(items.indexOf(en.target)); });
     }, { rootMargin: '-48% 0px -48% 0px' });
     items.forEach(function (it) { sio.observe(it); });
-  });
-
-  /* ------------------------------- 12. places: photo follows the pointer */
-  $$('[data-places]').forEach(function (list) {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    var float = document.createElement('div');
-    float.className = 'place-float';
-    float.setAttribute('aria-hidden', 'true');
-    var places = $$('.place', list);
-    places.forEach(function (pl) {
-      var src = pl.getAttribute('data-img');
-      var im = document.createElement('img'); im.src = src; im.alt = ''; float.appendChild(im);
-    });
-    document.body.appendChild(float);
-    var imgs = $$('img', float);
-    var x = 0, y = 0, tx = 0, ty = 0, raf = null;
-    var loop = function () {
-      x += (tx - x) * 0.14; y += (ty - y) * 0.14;
-      float.style.left = x + 'px'; float.style.top = y + 'px';
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(loop) : null;
-    };
-    list.addEventListener('pointermove', function (e) {
-      tx = e.clientX + (window.innerWidth * 0.12); ty = e.clientY;
-      if (!float.classList.contains('is-on')) { x = tx; y = ty; }
-      if (!raf) raf = requestAnimationFrame(loop);
-    });
-    places.forEach(function (pl, i) {
-      pl.addEventListener('pointerenter', function () {
-        float.classList.add('is-on');
-        imgs.forEach(function (im, k) { im.classList.toggle('is-on', k === i); });
-      });
-    });
-    list.addEventListener('pointerleave', function () { float.classList.remove('is-on'); });
   });
 
   /* ---------------------------------------------------------- 13. marquee

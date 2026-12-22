@@ -555,28 +555,33 @@ html.intro-skip *, html.intro-skip *::before, html.intro-skip *::after { transit
 .setting { overflow: hidden; }
 .setting .contours { opacity: 0.09; }
 .setting__head { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s8); align-items: end; margin-bottom: var(--s9); position: relative; }
-.setting__head p { color: var(--on-dark-2); margin: 0; max-width: 34rem; }
+.setting__head p { margin: 0; max-width: 34rem; }
+.band--dark .setting__head p { color: var(--on-dark-2); }
 .places { position: relative; border-top: 1px solid var(--rule-dark); }
 .place {
   position: relative; display: grid; grid-template-columns: 4.5rem 1.1fr 1.3fr; gap: var(--s6); align-items: center;
   padding: clamp(var(--s6), 4vw, var(--s8)) 0; border-bottom: 1px solid var(--rule-dark);
 }
 .place__n { font-family: var(--f-label); font-size: var(--fs-label); letter-spacing: 0.2em; color: var(--on-dark-2); }
-.place__name { font-family: var(--f-display); font-weight: 300; font-size: clamp(2.2rem, 4.6vw, 4.25rem); line-height: 1; transition: transform 700ms var(--ease-out), font-style 0s; }
-.place:hover .place__name { transform: translateX(0.25em); font-style: italic; }
+.place__name { font-family: var(--f-display); font-weight: 300; font-size: clamp(2.2rem, 4.6vw, 4.25rem); line-height: 1; }
 .place__desc { color: var(--on-dark-2); margin: 0; }
 .place__thumb { display: none; }
-/* the photo that follows the pointer across the list (fine pointers only) */
-.place-float {
-  position: fixed; left: 0; top: 0; z-index: 5; width: clamp(220px, 22vw, 340px); aspect-ratio: 4 / 5;
-  pointer-events: none; overflow: hidden; opacity: 0; transform: translate(-50%, -50%) scale(0.85);
-  transition: opacity 400ms var(--ease-out), transform 600ms var(--ease-out);
+/* Desktop: a small square photo opens at the left of the row under the
+   pointer, and the number and name slide over to make room. The photo is sized
+   to stay between the row's two rules (Nina, 2026-12-21). */
+@media (hover: hover) and (min-width: 901px) {
+  .place { --sq: clamp(6.5rem, 10vw, 9rem); grid-template-columns: 4.5rem 1.5fr 1.2fr; min-height: calc(var(--sq) + 2rem); }
+  .place__n, .place__name { transition: transform 700ms var(--ease-out); }
+  .place__thumb {
+    display: block; position: absolute; left: 0; top: 50%; width: var(--sq); aspect-ratio: 1; overflow: hidden;
+    transform: translateY(-50%); clip-path: inset(0 100% 0 0); transition: clip-path 600ms var(--ease-out);
+  }
+  .place__thumb img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 900ms var(--ease-out); }
+  .place:hover .place__thumb { clip-path: inset(0 0 0 0); }
+  .place:hover .place__thumb img { transform: none; }
+  .place:hover .place__n, .place:hover .place__name { transform: translateX(calc(var(--sq) + 1.5rem)); }
 }
-.place-float.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-.place-float img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 400ms ease; }
-.place-float img.is-on { opacity: 1; }
 @media (hover: none), (max-width: 900px) {
-  .place-float { display: none; }
   .place { grid-template-columns: 1fr; gap: var(--s3); }
   .place__thumb { display: block; aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: var(--s3); }
   .place__thumb img { width: 100%; height: 100%; object-fit: cover; }
@@ -628,7 +633,6 @@ html.intro-skip *, html.intro-skip *::before, html.intro-skip *::after { transit
 .chapter__n { font-family: var(--f-display); font-weight: 300; font-size: clamp(4rem, 8vw, 7rem); line-height: 0.8; color: var(--sage); display: block; margin-bottom: var(--s5); }
 .chapter__body h2, .chapter__body h3 { font-family: var(--f-display); font-weight: 300; font-size: clamp(2.25rem, 3.8vw, 3.4rem); line-height: 1.04; margin-bottom: var(--s5); }
 .chapter__body p { color: var(--text-muted); }
-.chapter__also { margin-top: var(--s5); padding-top: var(--s5); border-top: 1px solid var(--rule); font-family: var(--f-label); font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-green); }
 @media (max-width: 900px) {
   .chapter { grid-template-columns: 1fr; padding-block: var(--s7); }
   .chapter__media, .chapter--rev .chapter__media, .chapter__body, .chapter--rev .chapter__body { grid-column: 1; order: 0; }

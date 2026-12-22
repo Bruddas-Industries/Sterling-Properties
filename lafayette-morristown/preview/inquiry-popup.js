@@ -16,10 +16,10 @@
 
   var SEEN_KEY = 'lc-inquiry-popup-seen';
   var OPEN_DELAY = 1600;
-  var IMG = '../theme/lafayette-morristown/assets/images/interior/lobby.jpg';
+  var IMG = '../theme/lafayette-morristown/assets/images/exterior/main-entrance.jpg';
   var PHONE = '973.376.0071';
   var TEL = 'tel:9733760071';
-  var EMAIL = 'columbiacourt@spgnj.com';
+  var EMAIL = 'lafayettecourt@spgnj.com';
 
   var forced = /[?&]popup=1(&|$)/.test(window.location.search);
 

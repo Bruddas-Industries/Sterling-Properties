@@ -15,8 +15,7 @@ that would misdescribe The Arden were rejected: a pergola with a pool behind
 it (there is no pool), city towers outside a gym window, an ocean-view balcony.
 
 **Swapping one.** Replace the photo id everywhere it appears in the HTML
-pages (it appears in `src` and `srcset`, and on the home page also in a
-`data-img`). When real photography arrives it goes in
+pages (it appears in `src` and `srcset`). When real photography arrives it goes in
 `theme/arden-franklin/assets/images/<category>/`, sized as the
 `edit-site-dev` skill describes.
 
