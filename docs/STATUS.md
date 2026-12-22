@@ -921,6 +921,20 @@ Arden Full Website Preview"); waiting on her feedback.
 - **No map.** The US Census geocoder does not know 100 Spangenburg Lane (a new road), so a map pin
   could land in the wrong place; the Neighborhood page shows the address and contact buttons.
 
+**Round 2 (Nina's email and the meeting, 2026-12-21; `feature/nina-round2-previews`):**
+- The hero line is now "**Modern** beauty, timeless sophistication." The live splash still says
+  "Natural beauty"; nobody has asked for that to change.
+- **Pet Friendly removed** from the home list and the Amenities page, along with "in a community
+  that welcomes pets" under the Dog Park. The live splash, its email and its JSON-LD still list it.
+- **The Setting:** the photo that followed the pointer is gone. On a desktop, hovering a row now
+  opens a small square photo at its left, and the number and name slide over for it. It is sized
+  to stay between the row's two rules (CSS only, `arden.css` section 13).
+- **Residences:** the "Natural light, warm finishes…" paragraph and its label were Stone on a
+  light field because `.setting__head p` assumed a dark band; they are now Espresso and green.
+- **Logo:** the new vector wordmark (see "Logos" above), as SVG in `preview-full/assets/img/brand/`.
+- **Not done: the stock photos.** Nina's Google Drive folder ("THE ARDEN WEBSITE STOCK PHOTOS",
+  linked in her 2026-12-21 email) was empty on 2026-12-22, so the Unsplash photos are still in place.
+
 ### Open — The Arden
 
 **Copy to confirm with the client (full-site preview).** Ours, not Sterling's:
@@ -931,7 +945,7 @@ Arden Full Website Preview"); waiting on her feedback.
 - Headings: "Every detail, considered.", "A calm place to come home to.", "Life's next chapter,
   at home.", "Enjoy life's next chapter." and "Homes designed for calm, comfortable everyday
   living."
-- Pet Friendly is shown with the Dog Park rather than as its own amenity.
+- Should the live splash also change to "Modern beauty" and drop Pet Friendly, to match the full site?
 - A map pin or coordinates for 100 Spangenburg Lane, before a map is added.
 
 **Copy to confirm with the client.** None of these is verified with Sterling:
@@ -952,8 +966,8 @@ Arden Full Website Preview"); waiting on her feedback.
 opening timeline; any renderings, floor plans or site photography; and the Ansam and Mont webfont
 files (Sterling holds the licences, John 2026-12-16; `.woff2` names in `assets/fonts/README.txt`).
 
-**Next:** forward Nina's un-emailed lead 8 (2026-12-09) by hand (not recorded as done); Nina's feedback on
-the full-site preview (round 1, sent 2026-12-19), then the next round with **edit-site-dev**; then the WordPress build, due end of December. **A copy change now goes in two places,** the preview and the
+**Next:** forward Nina's un-emailed lead 8 (2026-12-09) by hand (not recorded as done); send Nina
+round 2 of the full-site preview and get her stock photos (the Drive folder was empty); then the WordPress build, due end of December. **A copy change now goes in two places,** the preview and the
 theme's patterns or block defaults, and once the page exists on Cloudways in a third (patterns
 are copy-on-insert).
 
@@ -995,7 +1009,9 @@ ClientOperations `07_Assets/Lafayette Court (Morristown, NJ)/`, synced through O
   match the wordmark's high-contrast serif.
 - **Floor plans** (`Updated Floorplans/JPG`): The Morris, 1 bed / 1 bath, 725 SF, Floors 1 & 2;
   The Lafayette, 2 bed / 2 bath, 1,100 SF, eat-in kitchen; The Washington, 2 bed / 2 bath,
-  1,100 SF, bay window (an older drawing). The sheets print **`COLUMBIACOURT@SPGNJ.COM`**.
+  1,100 SF, bay window (an older drawing). Sterling's sheets print `COLUMBIACOURT@SPGNJ.COM`; the
+  site's copies were re-rendered from the PDF with `LAFAYETTECOURT@SPGNJ.COM` in the sheet's own
+  font (2026-12-22). The originals in SharePoint are unchanged.
 - **Photos:** two renovated units, Unit 2 (Dec 2026, the Lafayette layout) and Unit 7 (Sept 2025,
   the Morris layout): white shaker uppers, dark lowers, white quartz, glass showers. The older
   model sets (honey oak, granite) are not used. Decision (John, 2026-12-14): **renovated units
@@ -1003,13 +1019,23 @@ ClientOperations `07_Assets/Lafayette Court (Morristown, NJ)/`, synced through O
   sets plus one staged Washington bedroom. Staged photos are captioned "virtually staged" in
   the gallery. `Elevator.jpg` in the Amanda Sodano folder is a hallway shot, so it is not used
   as an elevator photo.
-- **No video** (the Videos folder is empty). No Matterport tours; only a Morris intro GIF exists.
+- **No video** (the Videos folder is empty).
+- **Matterport:** The Morris, `ZuBkm4Xjxxb` (Nina, 2026-12-21; Matterport titles it "Morris II Floor
+  Plan"). Nina is sending The Washington's. None supplied for The Lafayette. They go in `PLANS` in
+  `preview/site.js`.
+- **The seal in "Ready to Move In?"** is Sterling's own `LC_Crown-Mark_Tan.svg`, byte for byte
+  (checked 2026-12-22 after John asked).
+
+**Round 2 (Nina's email and the meeting, 2026-12-21; `feature/nina-round2-previews`):** the pop-up
+photo is the front entrance (was a badly cropped lobby); the hero line drops "with private balconies
+and a washer and dryer in every home"; the Morris 3D tour; the new email everywhere, including the
+floor-plan sheets.
 
 **Facts used, with sources:**
 | Fact | Source |
 |---|---|
 | Phone 973.376.0071 | Nina's email |
-| Email `columbiacourt@spgnj.com` | Nina's email: provisional, she has asked Robert Schupp whether Lafayette gets its own |
+| Email `lafayettecourt@spgnj.com` | Nina, 2026-12-21 (replaces the provisional `columbiacourt@`) |
 | 1 & 2 bedrooms; walk to Morristown's NJ Transit station; elevator; private balconies; in-unit washer/dryer; underground parking garage | Sterling Portfolio page |
 | $3,750, 2 bed / 2 bath, 1,100 SF (Apts 2 and 13); EV charging stations; walk-in closets; 9' ceilings; stainless appliances; cats and small dogs allowed | AppFolio listings (`filters[cities][]=Morristown` returns only Lafayette) |
 | 70 Hill St = 40.793505, −74.470437 | US Census geocoder |
@@ -1026,12 +1052,11 @@ Short Hills 16, Newark Airport 31.
 ### Open — Lafayette Court
 
 **Copy to confirm with the client.** None of these is verified with Sterling:
-- **The email.** `columbiacourt@spgnj.com` is on the contact section, the pop-up, the Residents
-  page and every floor-plan sheet. If Lafayette gets its own address, the sheets need re-exporting
-  too.
 - **Office hours and where the leasing office is.** Unknown; the page says only "Call or send us
   a message to arrange a visit."
-- **Washer/dryer.** The portfolio page and AppFolio say in-unit washer/dryer, but the same
+- **Washer/dryer and balconies.** Nina had both taken out of the hero line (2026-12-21) but did not say
+  whether they are true of every home; the intro, features, floor-plan and Residents copy still say so.
+  The portfolio page and AppFolio say in-unit washer/dryer, but the same
   portfolio page and the AppFolio description also say "washer and dryer hookups". The preview
   says "full-size washer and dryer in every home".
 - **Flooring.** The listings say "hardwood floors"; the preview deliberately says nothing about
@@ -1055,8 +1080,8 @@ the live preview shows the styled Google map, checked the same day.
 
 **Not yet done:** the WordPress fork.
 
-**Next:** Nina's answers and the meeting with her (the Monday after her 2026-12-14 brief); then
-the first revision round with **edit-site-dev**.
+**Next:** send Nina round 2; add the Washington Matterport when she sends it; her answers to the
+open questions above.
 
 ---
 
