@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $a    = $attributes;
-$logo = get_template_directory_uri() . '/assets/images/logos/the-arden-logo-stone.png';
+$logo = get_template_directory_uri() . '/assets/images/logos/the-arden-logo-stone.svg';
 
 // "Franklin Township, New Jersey" should not break across lines: keep the
 // preview's non-breaking spaces inside the place name.
@@ -36,7 +36,7 @@ $scroll_label    = arden_attr( $a, 'scrollLabel' );
   <div class="splash-hero__content">
     <p class="splash-hero__kicker"><span><?php echo esc_html( arden_attr( $a, 'kicker', 'Coming Soon' ) ); ?></span></p>
     <h1 class="splash-hero__logo">
-      <img src="<?php echo esc_url( $logo ); ?>" alt="<?php esc_attr_e( 'The Arden', 'arden-franklin' ); ?>" width="900" height="322" fetchpriority="high">
+      <img src="<?php echo esc_url( $logo ); ?>" alt="<?php esc_attr_e( 'The Arden', 'arden-franklin' ); ?>" width="922" height="329" fetchpriority="high">
     </h1>
     <p class="splash-hero__community"><?php echo esc_html( arden_attr( $a, 'community', 'An Active Adult Rental Community' ) ); ?></p>
     <p class="splash-hero__tagline"><?php echo esc_html( $tagline ); ?></p>

@@ -8,7 +8,7 @@
  * those back from Riverbend.
  */
 
-define( 'ARDEN_VERSION', '1.0.4' );
+define( 'ARDEN_VERSION', '1.0.5' );
 // Google Analytics 4 measurement ID (G-…) of this property's web data stream,
 // in the Sterling Properties GA account. '' turns analytics off (inc/analytics.php;
 // OPERATIONS → Analytics).

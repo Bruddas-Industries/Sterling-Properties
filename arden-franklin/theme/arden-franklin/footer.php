@@ -11,7 +11,7 @@ $ar_assets = get_template_directory_uri() . '/assets';
 
     <div class="footer-inner">
         <a href="<?php echo esc_url( is_front_page() ? '#top' : home_url( '/' ) ); ?>" class="footer-logo" aria-label="<?php esc_attr_e( 'The Arden — back to top', 'arden-franklin' ); ?>">
-            <img src="<?php echo esc_url( $ar_assets ); ?>/images/logos/the-arden-logo-stone.png"
+            <img src="<?php echo esc_url( $ar_assets ); ?>/images/logos/the-arden-logo-stone.svg"
                  alt="<?php esc_attr_e( 'The Arden', 'arden-franklin' ); ?>" width="201" height="72">
         </a>
 

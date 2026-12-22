@@ -16,9 +16,9 @@
 
         <?php /* Espresso logo on the light field, Stone over the hero (global.css 29c). */ ?>
         <a href="<?php echo esc_url( is_front_page() ? '#top' : home_url( '/' ) ); ?>" class="nav-logo" aria-label="<?php esc_attr_e( 'The Arden — back to top', 'arden-franklin' ); ?>">
-            <img class="logo--on-light" src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/logos/the-arden-logo-espresso.png"
+            <img class="logo--on-light" src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/logos/the-arden-logo-espresso.svg"
                  alt="<?php esc_attr_e( 'The Arden', 'arden-franklin' ); ?>" width="129" height="46">
-            <img class="logo--on-dark" src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/logos/the-arden-logo-stone.png"
+            <img class="logo--on-dark" src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/logos/the-arden-logo-stone.svg"
                  alt="<?php esc_attr_e( 'The Arden', 'arden-franklin' ); ?>" width="129" height="46">
         </a>
 
